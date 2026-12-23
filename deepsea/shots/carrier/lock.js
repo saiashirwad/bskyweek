@@ -1,0 +1,10 @@
+const {dir,id}=params;
+const sc=C.scene,spot=D.objects.get('Passing searchlight');
+spot.data.spot_size=Math.PI*4.87/180;spot.data.spot_blend=.9;
+sc.frame_set(133);
+sc.render.resolution_x=1280;sc.render.resolution_y=720;sc.eevee.taa_render_samples=18;
+await ba.session.save({path:dir+'/scene.blend'});
+const r=await ba.scene.validate({});
+sc.frame_set(217);
+const f=await ba.render.frame({path:dir+'/look_'+id+'.png'});
+return {validation:r,ms:f.render_ms,stats:f.stats.mean_luma};

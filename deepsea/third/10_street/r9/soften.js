@@ -1,0 +1,14 @@
+import {surfaces} from './cloth.js';
+import {distance} from './distance.js';
+await ba.session.open({path:params.dir+'/r8/approved.blend'});
+const old=D.objects.get('Rooms vanishing into water');
+const count=Array.from(C.scene.objects).length;
+const lights=D.materials.get('A glint in the distance');
+if(!old||!lights)throw Error('Missing source');
+const mats=surfaces();
+D.objects.remove(old,{do_unlink:true});
+await distance(mats);
+if(count!==Array.from(C.scene.objects).length)throw Error('Object count');
+C.scene.frame_set(121);C.view_layer.update();
+await ba.session.save({path:params.dir+'/street_09.blend'});
+return [count,C.scene['distantTime'],mats[11].name];

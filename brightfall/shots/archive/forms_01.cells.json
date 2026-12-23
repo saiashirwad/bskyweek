@@ -1,0 +1,59 @@
+{
+  "cells": [
+    {
+      "blank": false,
+      "clipped": 0.0028,
+      "col": 0,
+      "frame": 0,
+      "index": 0,
+      "label": "F000",
+      "mean_luma": 0.4477,
+      "near_black": 0.0,
+      "rect": [
+        5,
+        5,
+        480,
+        270
+      ],
+      "row": 0,
+      "time": -0.04
+    },
+    {
+      "blank": false,
+      "clipped": 0.0028,
+      "col": 1,
+      "frame": 1,
+      "index": 1,
+      "label": "F001",
+      "mean_luma": 0.4535,
+      "near_black": 0.0,
+      "rect": [
+        490,
+        5,
+        480,
+        270
+      ],
+      "row": 0,
+      "time": 0.0
+    },
+    {
+      "blank": false,
+      "clipped": 0.0028,
+      "col": 2,
+      "frame": 2,
+      "index": 2,
+      "label": "F002",
+      "mean_luma": 0.4632,
+      "near_black": 0.0,
+      "rect": [
+        975,
+        5,
+        480,
+        270
+      ],
+      "row": 0,
+      "time": 0.04
+    }
+  ],
+  "sheet": "/Users/texoport/.t3/projects/bskyweek/brightfall/shots/archive/forms_01.png"
+}

@@ -1,0 +1,12 @@
+import {veil} from './animal_veil.js';
+const sc=C.scene;
+if(params.reload)await ba.session.open({path:params.dir+'/animal_alien_05.blend'});
+const old=D.objects.get('Drift | transparent veil');
+D.objects.remove(old,{do_unlink:true});
+for(const m of Array.from(D.materials))if(m.name.startsWith('Medusa | '))D.materials.remove(m,{do_unlink:true});
+const count=await veil(D.objects.get('Kingdom'));
+sc.frame_set(961);C.view_layer.update();
+const validation=await ba.scene.validate({});
+sc.frame_set(577);C.view_layer.update();
+await ba.session.save({path:params.dir+'/animal_alien.blend'});
+return {count,validation};

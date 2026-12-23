@@ -1,0 +1,40 @@
+import {V,fbm,smooth,gauss,noise3} from './core.js';
+import {point,keel,girth} from './whaleback.js';
+import {Vector} from 'mathutils';
+const {dir,id}=params;
+if(params.source)await ba.session.open({path:dir+'/'+params.source+'.blend'});
+const {PI,sin,cos,abs,atan2,hypot}=Math;
+const alter=(name,fn)=>{
+ const m=D.objects.get(name).data,n=m.vertices.length,q=new Float32Array(n*3),d=new Float32Array(n*4);
+ m.vertices.foreach_get('co',q);m.attributes.get('dat').data.foreach_get('color',d);
+ for(let i=0;i<n;i++)fn(q,i*3,d,i*4);
+ m.vertices.foreach_set('co',q);m.update();
+};
+alter('Ridge',(q,i,d,j)=>{
+ const x=q[i],t=d[j+1];
+ if(t<27||t>67||x< -81||x>128)return;
+ const a=t/22.65,rip=fbm(x*.072,t*.195,8.2,3),ribs=smooth(27,42,t)*smooth(-81,4,x)*smooth(67,59,t);
+ const w=t+.26*rip+.0022*(x-14)**2+.8*sin(x*.052);
+ const old=.26*(.5+.5*cos(w*5.24))**2.15;
+ const fold=w+.62*noise3(.033*x,w*.18,.2)+.89*noise3(.012*x,w*.08,19)+.49*sin(.29*w-.045*x);
+ const pleat=(.5+.5*cos(fold*4.96))**1.52;
+ const depth=.168+.095*sin(w*1.3)+.097*fbm(x*.061,w*.39,38,3);
+ const delta=(depth*pleat-old+.038)*ribs;
+ q[i+1]+=delta*1.14*sin(a);q[i+2]+=delta*cos(a);
+});
+let moved=0;
+alter('Scars',(q,i,d,j)=>{
+ const x=q[i],a=atan2(q[i+1]/1.14,q[i+2]-keel(x));
+ if(x< -18||x>3||a<.83||a>1.13)return;
+ const p=point(x,a),off=hypot(q[i+1]/1.14,q[i+2]-keel(x))-hypot(p[1]/1.14,p[2]-keel(x));
+ const b=point(x+58,a+.019,off);
+ q[i]=b[0];q[i+1]=b[1];q[i+2]=b[2];moved++;
+});
+const sub=D.objects.get('vessel'),pos=[-10.8,37,-10.26],hit=point(-4.1,1.281).slice(0,3);
+sub.location=pos;sub.rotation_euler=Vector(V.sub(hit,pos)).to_track_quat('Y','Z').to_euler();
+D.objects.get('Sounding light').data.energy=58400;
+D.objects.get('Shallow water').data.energy=221000;
+D.objects.get('Glint on the hull').data.energy=760;
+D.objects.get('Lamp mist').scale=[.929,.929,.929];
+await ba.session.save({path:dir+'/back.blend'});
+return {moved,pos,hit};

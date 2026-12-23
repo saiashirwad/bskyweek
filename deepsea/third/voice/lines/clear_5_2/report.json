@@ -1,0 +1,58 @@
+{
+ "1": {
+  "seconds": 15.05,
+  "match": 0.11,
+  "pauses": [
+   0.46,
+   0.42,
+   0.54
+  ],
+  "heard": "My name is Edmund Hale. I was the geologist on the second survey. I am 81 years old now, and I have been asked to say, as plainly as I can, what we found. I shall try not to embroider it."
+ },
+ "2": {
+  "seconds": 2.03,
+  "match": 0.18,
+  "pauses": [],
+  "heard": "I shall try not to embroider it."
+ },
+ "3b": {
+  "seconds": 0.67,
+  "match": 0.08,
+  "pauses": [],
+  "heard": "You know, the thing is"
+ },
+ "4a": {
+  "seconds": 4.95,
+  "match": 1.0,
+  "pauses": [
+   0.62
+  ],
+  "heard": "This was the last of them. Its people were long gone,"
+ },
+ "4b": {
+  "seconds": 8.37,
+  "match": 1.0,
+  "pauses": [
+   0.78,
+   1.0
+  ],
+  "heard": "But it knew that we were there. One by one, it put out its lights We thought it was afraid of us"
+ },
+ "5": {
+  "seconds": 10.41,
+  "match": 1.0,
+  "pauses": [
+   0.72,
+   0.9
+  ],
+  "heard": "These people breathed water they carved themselves in stone with a lamp in every hand Then our searchlight touched the first one."
+ },
+ "6": {
+  "seconds": 5.31,
+  "match": 0.89,
+  "pauses": [
+   0.88
+  ],
+  "heard": "And the whole city woke up After 10,000 years"
+ }
+}

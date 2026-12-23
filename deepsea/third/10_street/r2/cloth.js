@@ -1,0 +1,50 @@
+import {material} from 'core.js';
+export const gold=[1,.412,.093];
+export function surfaces(){
+ const stone=(name,lo,hi,scale=1,rough=.8,metal=.07)=>material(name,N=>{
+  const p=N.geom(),s=N.noise(p,2.3*scale,4,.62).fac,q=N.noise(p,25*scale,5,.64).fac;
+  const v=N.map(N.plus(N.times(q,.52),N.times(s,.48)),.31,.69);
+  const chip=N.map(N.noise(p,7*scale,4).fac,.52,.74,.25,1);
+  const h=N.plus(N.times(chip,.72),N.times(q,.84));
+  N.out(N.fog(N.bsdf({'Base Color':N.mixc(v,lo,hi),Roughness:rough,Metallic:metal,Normal:N.bump(h,.36,.032/scale)})));
+ });
+ const basalt=stone('Dressed basalt',[.009,.017,.02],[.131,.156,.158]);
+ const edge=stone('Hand polished rims',[.044,.046,.038],[.32,.285,.183],1.42,.41,.28);
+ const rope=stone('Tarred flax',[.017,.009,.006],[.173,.093,.033],3);
+ const green=stone('Copper weed',[.017,.043,.019],[.174,.329,.116],2);
+ const brass=stone('Cast hooks',[.041,.028,.016],[.31,.19,.065],2,.49,.53);
+ const terracotta=stone('Iron oxide clay',[.06,.021,.012],[.36,.133,.063],1.92);
+ const blue=stone('Enamel in threads',[.017,.046,.051],[.045,.21,.227],1.6);
+ const rim=material('Door | light under the lip',N=>{
+  const d=N.dat(),p=N.geom();
+  const grit=N.noise(p,31,4).fac;
+  const m=N.bsdf({'Base Color':N.mixc(grit,[.026,.022,.016],[.27,.21,.151]),Roughness:.51,Normal:N.bump(grit,.31,.022)});
+  const stain=N.map(N.noise(p,3.6,5).fac,.26,.71,.49,1.25);
+  N.out(N.fog(N.adds(m,N.emit(gold,N.times(1.67,N.times(d.c,stain))))));
+ });
+ const inside=material('Door | distant light through water',N=>{
+  const p=N.geom(),d=N.dat();
+  const grain=N.map(N.noise(p,4.6,4).fac,.24,.73,.73,1.25);
+  const fire=N.mixc(N.min(1,N.times(d.c,.38)),[1,.328,.052],[1,.624,.189]);
+  N.out(N.fog(N.emit(fire,N.times(N.times(grain,d.c),N.map(N.rand(),0,1,.91,1.25)))));
+ });
+ const lamp=material('Lamp | amber glass',N=>{
+  const q=N.noise(N.geom(),22,4).fac;
+  const rim=N.facing(.52);
+  N.out(N.fog(N.emit(N.mixc(rim,[1,.676,.246],gold),N.times(N.map(q,.25,.75,2.7,7.4),N.map(rim,0,1,1,.37)))));
+ });
+ const halo=material('Lamp | scattering',N=>{
+  const f=N.pow(N.abs(N.vmath('DOT_PRODUCT',N.geom('Normal'),N.geom('Incoming'))),13);
+  N.out(N.adds(N.glass0(),N.emit(gold,N.times(.142,N.times(f,N.clear())))));
+ },{blend:true,shadow:false});
+ const dusk=material('A glint in the distance',N=>{
+  const d=N.dat();
+  N.out(N.emit(N.mixc(d.b,[1,.29,.041],[1,.568,.169]),d.a));
+ });
+ const shale=material('Walls disappearing',N=>{
+  const p=N.geom(),a=N.map(N.noise(p,.72,3,.64).fac,.16,.88,.39,.92);
+  const dot=N.map(N.vmath('DOT_PRODUCT',N.geom('Normal'),[.44,-.43,.58]),-.62,.87,.039,1);
+  N.out(N.fog(N.emit([.006,.019,.021],N.times(dot,a))));
+ });
+ return [basalt,edge,rope,green,brass,terracotta,blue,rim,inside,lamp,halo,dusk,shale];
+}

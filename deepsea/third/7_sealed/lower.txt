@@ -1,0 +1,95 @@
+// A worn votive figure sits inside an open conch, above a shallow
+// household basin. It is only a handspan high beside these doors.
+function shrine(x,z,r){
+ j.push(Geo.trs([x,-.03,z],[0,0,0],r));j.mat=8;
+ j.box(0,-.085,.49,1.01,.24,1.08);
+ j.surf(24,1,(u,v)=>[.51*cos(PI*u),-.216,1.02+v*.51*sin(PI*u)],{flip:true});
+ arch(j,.53,1.02,[[0,0],[.01,-.183],[.083,-.226],[.16,-.042]],-.135,0,PI,3);
+ for(const s of [-1,1]){j.mat=0;j.box(.58*s,-.218,.49,.162,.33,1.08);}
+ j.mat=0;j.box(0,-.32,-.058,1.54,.85,.19);
+ j.push(Geo.trs([0,-.452,.012]));
+ j.mat=1;j.lathe([[.312,0],[.312,.117],[.236,.16],[.212,.37],[.152,.7],[.24,.778],[.176,.848],[.008,.848]],15,{mod:a=>1+.108*cos(a*9)});
+ j.sphere(0,-.051,1,.201,13,8,{sz:1.22});j.mat=3;
+ for(const s of [-1,1])j.tube([[s*.167,0,.784],[s*.23,-.074,.556],[s*.11,-.207,.63],[s*.028,-.26,.704]],.071,7);
+ j.sphere(0,-.274,.71,.093,9,7);
+ j.pop();j.pop();
+}
+function sweep(x,z,w){
+ const k=R.range(-.33,.33),size=R.range(.142,.294);
+ j.mat=9;
+ j.surf(27,6,(u,v)=>{
+   const d=R.range(-.017,.017),t=2*u-1;
+   const h=(1-t*t)*(.064+size*Math.exp(-5*(t-k)**2))+.037*noise3(t*6,v,x);
+   return [x+w*(u-.5),-.196-v*.81,z-.019+h*(1-v**3)+d];
+ },{flip:true});
+}
+function fixture(x,z){
+ const s=R.range(.56,1.12);
+ j.push(Geo.trs([x,-.25,z],[0,0,R.range(-.12,.12)],s));
+ j.mat=R.pick([5,3,2]);j.lathe([[.11,0],[.18,.03],[.239,.18],[.24,.345],[.13,.467],[.121,.585],[.146,.61],[.102,.645],[.081,.515]],18);
+ j.tube([[.079,0,.452],[.232,.02,.527],[.308,.023,.411],[.213,0,.28]],.032,7);j.pop();
+}
+function fallen(w){
+ for(const [a,b,sag,tilt] of [[-.5,-.29,-.018,.042],[-.293,-.05,-.503,.48],[.34,.5,-.071,-.15]]){
+  g.push(Geo.trs([.5*w*(a+b),-.15,sag],[.068,tilt,0]));
+  ledge(0,0,w*(b-a));g.pop();
+ }
+ g.mat=2;g.box(0,.635,-.132,w,1.12,.387);
+ for(let k=0;k<4;k++){j.mat=6;j.sphere(w*(R()-.5),-.14,-.26,R.range(.09,.31),9,5,{sz:.89});}
+}
+const levels=[-21,-15.2,-8.7,-2.71,3.63,9.2,16.44,22.35,28.91,35.24,42.1];
+const shifts=[-2.4,.7,2.7,0,-1.9,1.34,-2.91,2.4,-1.1,.97];
+for(let floor=-2;floor<=5;floor++){
+ const z=levels[floor+3];H=levels[floor+4]-z;
+ const widths=new Map(),centres=new Map(),offset=shifts[floor+3];
+ for(let i=-7;i<=11;i++)widths.set(i,R.range(4.84,8.56));
+ if(floor===0)widths.set(0,7.61);
+ if(floor===2)widths.set(0,8.84);
+ centres.set(0,offset);
+ for(const sign of [-1,1])for(let b=sign;widths.has(b);b+=sign)centres.set(b,centres.get(b-sign)+sign*(widths.get(b-sign)+widths.get(b))*.5);
+ for(let bay=-6;bay<=10;bay++){
+  const x=centres.get(bay),w=widths.get(bay),hero=bay===0&&floor===0;
+  const balcony=(bay===-1&&floor===2)||(bay===2&&floor===1)||(bay===-2&&floor===3)||(bay===1&&floor===3);
+  const brokenLedge=(bay===-1&&floor===1)||(bay===2&&floor===3)||(bay===-2&&floor===2);
+  const inset=hero?0:balcony?-1.46:R.range(-.312,.32);
+  const lift=hero?0:R.range(-.21,.16);
+  const pitch=hero?0:R.range(-.016,.016);
+  g.push(Geo.trs([x,inset,z+lift],[0,pitch,0]));j.push(Geo.trs([x,inset,z+lift],[0,pitch,0]));
+  // Deep transverse walls behind the projecting homes.
+  if(balcony){
+   g.mat=2;for(const s of [-1,1])g.box(s*(w/2-.174),1.33,H*.48,.36,2.76,H);
+   g.box(0,1.33,-.23,w,3.33,.53);
+   for(const s of [-1,1]){g.push(Geo.trs([w*.35*s,1,-.7],[-.7,0,0]));g.box(0,0,0,.43,2.38,.49);g.pop()}
+  }
+  const lit=hero?.56:(floor===2&&bay===0?1.29:undefined);
+  const twins=!hero&&w>6.52&&!(floor===2&&bay===0)&&(balcony||R()<.415);
+  const rich=abs(bay)<=3&&floor>=-1&&floor<=4;
+  if(twins){
+   for(const s of [-1,1]){
+    g.push(Geo.trs([s*w*.25,0,0]));j.push(Geo.trs([s*w*.25,0,0]));
+    cell(w*.5,min(1.23,w*.125),R.range(1.52,2.13),R.range(1.39,2.04),false,true,lit,rich);
+    g.pop();j.pop();
+   }
+  }else{
+   const sill=hero?.38:R.pick([.37,.42,.68,1.28]);
+   const r=hero?2.18:min(w*.5-1.036,R.range(1.1,2.23));
+   const head=hero?2.72:min(H-r-sill-1,R.range(2.32,3.32));
+   cell(w,r,head,sill,hero,R()<.58,lit,rich);
+   if(floor===2&&bay===0)shrine(-3.01,1.02,1.16);
+   if(floor===0&&bay===0)shrine(3.02,1.4,.837);
+   if(bay===-2&&floor===3)shrine(r+.91,1.43,.812);
+  }
+  if(brokenLedge)fallen(w);
+  else{
+   ledge(0,0,w);sweep(0,.164,w);
+   if(R()<.49)fixture(w*.33,.17);
+   if(R()<.52)fixture(-w*.29,.17);
+  }
+  profile(g,-w*.5,0,[[.47,0],[.46,.32],[.37,.52],[.3,1.1],[.237,H-1.55],[.32,H-.95],[.56,H-.46],[.483,H-.13]],2,10);
+  if(R()<.9)grow(R.pick([-1,1])*R.range(.26,.43)*w,.182);
+  if(R()<.54)grow(R.range(-.43,.43)*w,.18);
+  if(balcony||brokenLedge)for(let i=0;i<5;i++)grow(R.range(-.492,.492)*w,.16);
+  g.mat=2;g.box(0,1.5,-.148,w,1.61,1.07);
+  g.pop();j.pop();
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "1": {
+  "seconds": 7.13,
+  "match": 1.0,
+  "pauses": [
+   0.8,
+   1.26
+  ],
+  "heard": "There is no land on this world. Only water. We had come for the metals underneath it."
+ },
+ "2": {
+  "seconds": 5.29,
+  "match": 0.84,
+  "pauses": [
+   1.56
+  ],
+  "heard": "4 km down, we found a mountain. Then it moved,"
+ },
+ "3a": {
+  "seconds": 4.65,
+  "match": 1.0,
+  "pauses": [
+   0.92,
+   0.38
+  ],
+  "heard": "it was alive and on its back somebody had built a city"
+ },
+ "3b": {
+  "seconds": 5.89,
+  "match": 1.0,
+  "pauses": [
+   0.48
+  ],
+  "heard": "The seabed here never stops shaking. So they had bred something that could carry them clear of it."
+ },
+ "4a": {
+  "seconds": 3.37,
+  "match": 1.0,
+  "pauses": [
+   0.94
+  ],
+  "heard": "It was made to outlive them It had"
+ },
+ "4b": {
+  "seconds": 7.93,
+  "match": 0.98,
+  "pauses": [
+   1.36,
+   0.28,
+   1.52
+  ],
+  "heard": "And it knew that we were there. One by one put out its lights We thought it was afraid of us"
+ },
+ "5": {
+  "seconds": 8.25,
+  "match": 0.83,
+  "pauses": [
+   0.78,
+   0.44,
+   1.14
+  ],
+  "heard": "They breathe water. They carved themselves in stone. with a lamp in every hand hours. Touch the first"
+ },
+ "6": {
+  "seconds": 3.39,
+  "match": 0.83,
+  "pauses": [
+   1.0
+  ],
+  "heard": "10,000 years and it still worked."
+ },
+ "7": {
+  "seconds": 10.85,
+  "match": 0.92,
+  "pauses": [
+   1.22,
+   0.98,
+   1.1,
+   1.18,
+   0.98
+  ],
+  "heard": "We followed the light down No damage. Nobody's Only Windows. Every one of them sealed from the inside"
+ },
+ "8a": {
+  "seconds": 5.93,
+  "match": 1.0,
+  "pauses": [
+   0.8,
+   1.22
+  ],
+  "heard": "and at the bottom the last statues they ever made covering their lamps"
+ },
+ "8b": {
+  "seconds": 3.57,
+  "match": 0.84,
+  "pauses": [
+   1.22
+  ],
+  "heard": "They hadn't lost the light. They'd put it out."
+ },
+ "9a": {
+  "seconds": 1.87,
+  "match": 1.0,
+  "pauses": [],
+  "heard": "It was never the ground that shook"
+ },
+ "9b": {
+  "seconds": 2.45,
+  "match": 1.0,
+  "pauses": [],
+  "heard": "and we had just turned everything back on"
+ }
+}

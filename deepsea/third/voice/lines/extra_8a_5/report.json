@@ -1,0 +1,63 @@
+{
+ "1": {
+  "seconds": 5.01,
+  "match": 0.13,
+  "pauses": [
+   0.68
+  ],
+  "heard": "My name is Edmund Hale. I was the geologist on the second survey,"
+ },
+ "2": {
+  "seconds": 3.65,
+  "match": 0.3,
+  "pauses": [
+   1.18
+  ],
+  "heard": "what we found I shall try not to embroider it."
+ },
+ "10": {
+  "seconds": 5.01,
+  "match": 1.0,
+  "pauses": [
+   0.6,
+   0.96
+  ],
+  "heard": "There were no stairs they had never needed them. They swam home."
+ },
+ "7": {
+  "seconds": 9.75,
+  "match": 1.0,
+  "pauses": [
+   0.92,
+   0.36,
+   0.56,
+   0.8,
+   0.94
+  ],
+  "heard": "We followed the light down No damage. No bodies. Only Windows Every one of them, sealed. from the inside."
+ },
+ "8a": {
+  "seconds": 6.17,
+  "match": 0.94,
+  "pauses": [
+   0.54,
+   0.96,
+   0.4
+  ],
+  "heard": "And at the bottom The last statues they ever made. Hiding the light. in the hands"
+ },
+ "8b": {
+  "seconds": 3.51,
+  "match": 1.0,
+  "pauses": [
+   1.14
+  ],
+  "heard": "They hadn't lost the light. they had put it out."
+ },
+ "9a": {
+  "seconds": 0.24,
+  "match": 0.08,
+  "pauses": [],
+  "heard": "When an animal is in distress, they call this guy."
+ }
+}

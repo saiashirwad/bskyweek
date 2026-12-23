@@ -1,0 +1,104 @@
+import bpy from 'bpy';
+import {dsl,Geo,toObject,material,rng,library,scatter,smooth} from 'core.js';
+import {keys,driftSnow} from 'motion.js';
+import {light} from 'sea.js';
+const D=bpy.data,C=bpy.context;
+export const attr=(N,name)=>N.attr(name,'VIEW_LAYER').fac;
+export const obj=k=>D.objects.get(k);
+export function prop(k,rows){const sc=C.scene;sc[k]=.5;keys(sc,'["'+k+'"]',rows)}
+export function move(o,path,rows){
+ for(let i=0;i<3;i++)keys(o,path,rows.map(([f,...v])=>[f,v[i]]),{index:i});
+}
+export function surface(name,fn){
+ const tree=D.materials.get(name).node_tree,N=dsl(tree);
+ const out=Array.from(tree.nodes).find(n=>n.bl_idname==='ShaderNodeOutputMaterial'&&n.is_active_output);
+ N.put(out,'Surface',fn(N,out.inputs[0].links[0].from_socket));
+}
+export async function stage(gift){
+ const sc=C.scene;sc.animation_data_clear();
+ sc.frame_start=1;sc.frame_end=gift?408:264;sc.render.fps=24;sc.frame_set(1);
+ sc.render.resolution_x=1920;sc.render.resolution_y=804;sc.render.resolution_percentage=100;
+ sc.eevee.taa_render_samples=16;
+ const cam=sc.camera;
+ cam.animation_data_clear();cam.data.animation_data_clear();cam.parent=null;
+ const irisH=gift?65.8:244,lens=gift?24:23.5;
+ cam.location=[0,0,-408+irisH*lens/(36*804/1920)];cam.rotation_euler=[0,0,0];
+ const z=cam.location[2];cam.data.lens=lens;cam.data.sensor_fit='HORIZONTAL';cam.data.sensor_width=36;
+ cam.data.shift_x=cam.data.shift_y=0;cam.data.dof.use_dof=false;cam.data.clip_start=.12;cam.data.clip_end=740;
+ for(const o of Array.from(sc.objects)){
+  if(!/^(Cam$|Abyss \| (fixation|globe|hide|iris|veil)$|Iris \| (Void|Cornea)$)/.test(o.name)){
+    o.hide_render=true;o.hide_viewport=true;
+  }
+ }
+ for(const [k,v] of [['eye_clear',.57],['veil_cooling',0],['veil_wet',0],['lampPower',0],['eye_lamp_x',0],['eye_lamp_y',0],['eye_lamp_z',0]])sc[k]=v;
+ const pivot=obj('Abyss | fixation');pivot.animation_data_clear();pivot.rotation_euler=[0,0,-.736];
+ const sk=obj('Abyss | iris').data.shape_keys,lid=obj('Abyss | veil').data.shape_keys;
+ sk.animation_data_clear();lid.animation_data_clear();sk.key_blocks.get('Startle').value=0;
+ keys(sk,'key_blocks["Dilate"].value',gift?[[1,.036],[193,.036],[211,.052],[229,.067],[263,.064],[325,.071]]:[[1,.036],[72,.036],[83,.052],[106,.036]]);
+ keys(lid,'key_blocks["Retract"].value',gift?[[1,1],[313,1],[324,.819],[346,.473],[369,.116],[385,0]]:[[1,1],[264,1]]);
+ keys(lid,'key_blocks["Into the fold"].value',gift?[[1,0],[313,0],[328,.61],[333,1],[351,0]]:[[1,0],[264,0]]);
+ if(gift)move(pivot,'location',[[1,0,0,-474],[193,0,0,-474],[210,1.5,-.34,-474],[224,1.57,-.35,-474],[310,1.49,-.34,-474],[380,0,0,-474]]);
+ prop('eye_tide',gift?[[1,.1],[192,3.7],[264,9.4],[406,11]]:[[1,.1],[72,3.5],[264,6.5]]);
+ prop('life',gift?[[1,.61],[192,.61],[205,.71],[252,.81],[263,.72],[273,.14],[303,.065],[345,.008],[381,0]]:[[1,.98],[71,.91],[76,.18],[83,.71],[94,.55],[215,.46],[264,.35]]);
+ sc['inflow']=.5;
+ keys(sc,'["inflow"]',gift?[[1,0],[205,0],[265,1],[408,1]]:[[1,0],[264,0]],{ease:'LINEAR'});
+ // The wave is tied to each filament's radial parameter. Its light passes
+ // into its neighbour and leaves the outer collagen in blue shadow.
+ const nt=D.materials.get('Uvea | chromatophores').node_tree,N=dsl(nt);
+ for(const em of Array.from(nt.nodes).filter(n=>n.bl_idname==='ShaderNodeEmission'&&n.inputs[1].is_linked)){
+   const e=em.inputs[1].links[0].from_socket,d=N.dat(),u=attr(N,'inflow');
+   const r=N.plus(d.b,N.times(.05,N.minus(d.a,.5)));
+   const wave=N.minus(N.times(.89,N.minus(1,u)),r);
+   const crest=N.map(N.abs(wave),0,.14,1,0,'SMOOTHSTEP');
+   const fire=N.plus(N.map(wave,-.065,.014,.018,1),N.times(3.8,crest));
+   N.put(em,1,N.times(e,N.times(attr(N,'life'),fire)));
+ }
+ if(gift){
+  // The outer fibres receive an amber reflection as the wave passes. Their
+  // own pigment is nearly black, so the wave needs a separate scattering term.
+  surface('Uvea | chromatophores',(M,src)=>{
+   const d=M.dat(),u=attr(M,'inflow'),q=M.noise(M.coord(),2,4,.56).fac;
+   const edge=M.minus(M.times(.81,M.minus(1,u)),M.plus(d.b,M.times(.122,M.minus(d.a,.5))));
+   const wave=M.map(M.abs(edge),.01,.132,1,0,'SMOOTHSTEP');
+   const bright=M.times(M.map(d.a,.15,.81,.012,.63),M.map(q,.23,.78,.1,1.32));
+   const window=M.times(M.map(u,0,.091),M.map(u,.97,.64));
+   return M.adds(src,M.emit([1,.46,.119],M.times(window,M.times(wave,bright))));
+  });
+  prop('last_pulse',[[1,0],[313,0],[325,.54],[338,.9],[353,1],[370,.47],[380,.25],[385,0],[408,0]]);
+ }
+ const closed=material('Spent membrane',M=>{
+  const p=M.coord(),d=M.dat(),n=M.noise(p,.39,6,.55).fac;
+  const tint=M.mixc(d.d,M.mixc(n,[.008,.019,.022],[.022,.039,.041]),[.004,.011,.015]);
+  const s=M.bsdf({'Base Color':tint,Roughness:.35,'Specular IOR Level':.24,Normal:M.bump(M.plus(n,M.times(d.d,.42)),.34,.16)});
+  const vein=M.map(d.d,.03,.83,.027,.226);
+  const fold=M.map(d.b,0,.39,.091,.012);
+  const heat=M.times(attr(M,'last_pulse'),M.times(M.plus(fold,vein),M.map(n,.28,.69,.22,1)));
+  const [x,y]=M.sep(M.geom('Position'));
+  const delta=M.comb(M.minus(x,attr(M,'glint_x')),M.times(1.22,M.minus(y,attr(M,'glint_y'))),0);
+  const ripple=M.noise(p,2.73,5,.61).fac;
+  const r=M.vmath('LENGTH',M.vmath('ADD',delta,M.comb(M.minus(n,.5),M.minus(ripple,.5),0)));
+  const film=M.times(M.map(ripple,.43,.74,.008,1.7),M.map(n,.33,.65,.07,1));
+  const spec=M.times(film,M.exp(M.times(-.17,M.times(r,r))));
+  const spill=M.times(M.map(n,.17,.84,.033,.112),M.exp(M.times(-.022,M.times(r,r))));
+  const pool=M.times(attr(M,'lamp_alive'),M.plus(spec,spill));
+  const pigment=M.mixc(d.d,[1,.44,.089],[1,.249,.034]);
+  M.out(M.adds(s,M.adds(M.emit(tint,.28),M.adds(M.emit(pigment,heat),M.emit([1,.52,.154],pool)))));
+ });
+ obj('Abyss | veil').data.materials[0]=closed;
+ // Two broad shafts from the sea. Their light dies at the outside of the iris.
+ for(const side of [-1,1]){
+  const key=light('AREA','Cold mantle '+side,[side*38,16,-374],{to:[0,0,-408],energy:8600,size:27,range:82,shadow:false,color:[.28,.68,.85]});
+  if(gift)keys(key.data,'energy',[[1,8600],[268,8600],[356,3700],[405,2900]]);
+ }
+ const gold=light('POINT','Inner fire',[0,0,-383],{energy:9800,size:17,range:86,shadow:false,color:[1,.47,.16]});
+ keys(gold.data,'energy',gift?[[1,8600],[203,8600],[250,11000],[275,1500],[314,410],[385,1]]:[[1,20500],[70,20500],[76,3600],[84,13000],[104,10400],[264,3800]]);
+ if(gift){
+  prop('water_catch',[[1,.12],[313,.12],[380,.033]]);
+  const R=rng(74),dust=library('Suspended grains'),g=new Geo();
+  const mat=material('Glancing light',M=>M.out(M.adds(M.glass0(),M.emit([.52,.79,.86],M.times(attr(M,'water_catch'),M.attr('tint','INSTANCER').fac)))),{blend:true});
+  g.sphere(0,0,0,1,5,4);await toObject(g,'Drift grain',{mats:[mat],coll:dust});
+  const it=Array.from({length:1600},()=>({p:[R.range(-66,66),R.range(-31,31),R.range(-395,-322)],s:R.range(.004,.027),t:R()**3}));
+  const drift=scatter('Dust',it,dust);driftSnow(drift,{center:[0,0,-358.5],size:[132,62,73],vel:[.044,.014,.029],wander:.12});
+ }
+ return {z,irisH,lens};
+}

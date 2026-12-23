@@ -1,0 +1,10 @@
+const {dir}=params;
+const s=C.scene;
+if(!D.filepath.endsWith('/before_gold.blend'))throw Error(D.filepath);
+s.frame_set(264);C.view_layer.update();
+const o=D.objects.get('The passing warmth');
+if(o.hide_render||o.animation_data||s.frame_end!==264||s.render.resolution_x!==1920||s.render.resolution_y!==804||s.eevee.taa_render_samples!==16||!s.eevee.use_overscan||s.eevee.overscan_size!==4)throw Error('Wrong output settings or glow disabled');
+s.frame_set(1);C.view_layer.update();
+const validation=await ba.scene.validate({});if(!validation.ok)throw Error(JSON.stringify(validation));
+await ba.session.save({path:dir+'/../final/6.blend'});
+return {validation,frames:s.frame_end};

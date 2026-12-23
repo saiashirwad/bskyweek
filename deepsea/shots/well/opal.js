@@ -1,0 +1,21 @@
+import {dsl,material} from 'core.js';
+import {keys} from 'motion.js';
+const sc=C.scene;sc['opal']=.5;
+const orb=[[1,.008],[34,.008],[42,.06],[54,.53],[76,1],[240,1]];
+keys(sc,'["opal"]',orb);
+const l=D.lights.get('Lamp 019');
+keys(l,'energy',orb.map(([f,v])=>[f,21300*v]));
+const m=material('Captured light',N=>{
+ const p=N.coord('Object'),inner=N.pow(N.minus(1,N.facing(.5)),1.4);
+ const w=N.noise(N.vmath('MULTIPLY',p,[.94,1,2.2]),3,5,.59,1.2).fac;
+ const heat=N.times(N.map(w,.28,.71,.28,1.4),N.plus(.22,N.times(1.03,inner)));
+ const bright=N.times(N.times(heat,N.attr('opal','VIEW_LAYER').fac),1.4);
+ N.out(N.fog(N.emit(N.mixc(heat,[1,.33,.087],[1,.79,.46]),bright)));
+});
+const hero=D.objects.get('Orb 019');
+hero.material_slots[0].link='OBJECT';hero.material_slots[0].material=m;
+const nt=D.node_groups.get('DeepFog'),N=dsl(nt),gain=nt.nodes.get('Math.112');
+N.put(gain,1,N.times(.11,N.attr('opal','VIEW_LAYER').fac));
+sc.frame_set(1);
+await ba.session.save({path:params.dir+'/scene.blend'});
+return [hero.name,l.energy];

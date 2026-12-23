@@ -1,0 +1,10 @@
+const path=params.root+'/second/final/5.blend';
+await ba.session.open({path});
+const back=D.objects.get('Beyond');
+if(!back)throw Error('No backing to remove');
+back.hide_render=true;
+C.scene.frame_set(1);C.view_layer.update();
+const frame=await ba.render.frame({path:params.dir+'/look_'+params.id+'.png',width:1920,height:804,samples:16});
+if(frame.stats.is_blank)throw Error('Review frame 1');
+await ba.session.save({path});
+return {back:back.hide_render,lum:frame.stats.mean_luma,ms:frame.render_ms};

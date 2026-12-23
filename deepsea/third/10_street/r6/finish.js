@@ -1,0 +1,32 @@
+import {proof} from 'proof.js';
+import {flight} from './cords.js';
+const {dir,root}=params;
+const path=root+'/third/final/10.blend';
+await ba.session.open({path:dir+'/'+params.open+'.blend'});
+const sc=C.scene;
+sc.render.engine='BLENDER_EEVEE';
+sc.render.resolution_x=1920;sc.render.resolution_y=804;sc.render.resolution_percentage=100;
+sc.render.image_settings.file_format='PNG';sc.eevee.taa_render_samples=16;
+sc.eevee.use_overscan=true;sc.eevee.overscan_size=4;
+if(sc.frame_start!==1||sc.frame_end!==240||sc.render.fps!==24)throw Error('Frame range');
+sc.frame_set(121);C.view_layer.update();
+const report=await ba.scene.validate({});
+if(!report.ok)throw Error(JSON.stringify(report));
+const dest=params.probe?dir+'/ready.blend':path;
+await ba.session.save({path:dest});
+await ba.session.open({path:dest});
+const scene=C.scene,cam=scene.camera;
+const vessel=D.objects.get('vessel'),lamps=Array.from(scene.objects).filter(o=>o.name.startsWith('Lamp knot'));
+const cues=[],angles=[];
+for(const f of [240,1,97,145,49,73,121]){
+ scene.frame_set(f);C.view_layer.update();
+ const roll=cam.rotation_euler[1]*180/Math.PI,k=(f-1)/239;
+ if(Math.abs(roll-(10-25*k))>1e-4||Math.abs(cam.location[1]-(-1.72+3.44*k))>1e-4)throw Error('Camera drift at '+f);
+ if(flight((f-1)/24).some((v,i)=>Math.abs(v-vessel.location[i])>.0001))throw Error('Sub at '+f);
+ angles.push(lamps.map(o=>o.rotation_euler[0]));
+ cues.push([f,roll,vessel.location[1]]);
+}
+const swings=lamps.map((o,i)=>{const s=angles.map(row=>row[i]);return Math.max(...s)-Math.min(...s)});
+if(!lamps.length||Math.max(...swings)<.19)throw Error('Swing missing');
+const full=params.skipProof?null:await proof({...params,width:1920,height:804,samples:16,frame:121},121);
+return {dest,report,full,cues,lamps:lamps.length,maxSwing:Math.max(...swings),objects:Array.from(scene.objects).length};

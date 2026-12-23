@@ -1,0 +1,35 @@
+// The forearms rise to a cup. The metacarpals follow the outside of
+// the globe. Each of the fingers curls over it on a different latitude.
+function hands(s){
+ const put=(x,y,z,m=0,w=.21)=>[x*s,y,z,m,w];
+ loft('palm',104,68,(u,t)=>{
+ const [x,y,z,w,d,turn]=path(t,[[0,1.06,1.29,4.79,.248,.216,.16],[.21,.887,1.581,4.863,.215,.23,.34],[.41,.718,1.809,4.893,.327,.188,.14],[.72,.595,2.126,4.948,.427,.159,-.25],[.92,.459,2.307,4.978,.437,.127,-.633],[1,.393,2.344,4.983,.395,.081,-.85]]);
+ const a=w*B(u),b=d*C(u)+.014*C(5*P*B(u)+t*.77)*S(.32,.78,t);
+ return put(x+b*C(turn),y-b*B(turn),z+a+.043*s);
+ });
+ for(let i=0;i<4;i++){
+  const lat=[-.55,-.208,.146,.505][i];
+  loft('digit',42,76,(u,t)=>{
+   const phi=lat+.034*s+.106*B(P*t)-.076*t*t+.025*i*t;
+   const thumbside=[1.08,1.02,.945,1.096][i];
+   const az=L(thumbside,[.078,.039,.035,.092][i],t)+.046*s*t;
+   const knuckle=.017*G(t-.278,.063)+.013*G(t-.613,.05)+.007*G(t-.751,.024);
+   const nail=.012*D(t-.839,.128,.77)*D(atan2(B(u),C(u)),.93,.83);
+   const r=(.109+.007*B(t*P)-.015*t-.009*(i===0)+.33*knuckle)*Q(max(.001,1-cl((t-.875)/.125)**2));
+   const R=.632+knuckle+r*C(u)+nail;
+   const h=R*C(phi)-r*B(u)*B(phi),z=R*B(phi)+r*B(u)*C(phi);
+   return put(h*B(az),1.89+h*C(az),4.96+z,0,.11);
+  });
+ }
+ loft('thumb',60,64,(u,t)=>{
+  const [x,y,z,r]=path(t,[[0,.693,1.723,5.01,.188],[.23,.635,1.846,5.228,.172],[.47,.489,1.993,5.387,.14],[.71,.252,2.081,5.512,.127],[.9,.096,2.122,5.525,.116],[1,.032,2.123,5.512,.028]]);
+  const a=.07+t*1.55;
+  return put(x+r*C(u)*C(a),y+r*B(u)+.048*s,z+r*C(u)*B(a)+.027*s);
+ });
+}
+function wristlet(s){
+ loft('wristlet',104,49,(u,v)=>{
+ const t=.5-.5*C(v*T),r=.245+.043*B(T*v)+.026*(G(t-.13,.085)+G(t-.88,.08))+.011*C(22*u)*G(t-.5,.26);
+ return [s*(.982-.152*t+r*B(u)*.801),1.459+.182*t+r*B(u)*.60,4.81+.049*t+r*1.15*C(u),1,.42];
+ },true);
+}

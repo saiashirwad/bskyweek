@@ -1,0 +1,1 @@
+const reports=[];for(const path of [params.dir+'/study.blend',params.root+'/assets/leviathan.blend']){await ba.session.open({path});const animal=D.objects.get('leviathan');reports.push({path,n:animal.data.vertices.length,k:Array.from(animal.data.shape_keys.key_blocks).map(k=>k.name)});}return reports;

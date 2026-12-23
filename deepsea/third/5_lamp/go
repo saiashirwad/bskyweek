@@ -1,0 +1,4 @@
+#!/bin/zsh
+set -eo pipefail
+cd "${0:A:h}"
+../statue/run.sh 5_lamp "$@"

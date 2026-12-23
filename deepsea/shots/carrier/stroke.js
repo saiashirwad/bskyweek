@@ -1,0 +1,15 @@
+import {move,wave} from './longwave.js';
+import {keys} from './motion.js';
+import {smooth} from './core.js';
+import {Vector} from 'mathutils';
+const {dir,id,twist=-.34,high=10,yaw=.79,energy=195000,z=-23.3,frame=133}=params;
+const o=D.objects.get('Pectoral');o.animation_data_clear();
+const raised=t=>smooth(2.7,6.12,t)*(1-smooth(6.14,9.9,t));
+move(o,t=>[52,17,z+wave(52,t)]);
+move(o,t=>[(high-25+25*raised(t))*Math.PI/180,twist*(.73+.27*raised(t)),yaw],'rotation_euler');
+const l=D.objects.get('Shallows | leading edge');l.data.animation_data_clear();
+l.location=[20,64,38];l.rotation_euler=Vector([-4,-8,-60]).to_track_quat('-Z','Y').to_euler();
+keys(l.data,'energy',[[1,0],[56,0],[94,.14*energy],[135,energy],[150,energy],[182,.43*energy],[209,0],[240,0]]);
+C.scene.frame_set(frame);
+const f=await ba.render.frame({path:dir+'/wave_'+id+'.png',width:960,height:540,samples:8});
+return {ms:f.render_ms};

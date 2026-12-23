@@ -1,0 +1,130 @@
+{
+ "1": {
+  "seconds": 6.09,
+  "match": 1.0,
+  "pauses": [
+   0.62,
+   0.98
+  ],
+  "heard": "There is no land on this world. Only water. We had come to look for metals"
+ },
+ "2": {
+  "seconds": 6.55,
+  "match": 0.93,
+  "pauses": [
+   0.32,
+   0.7,
+   0.9
+  ],
+  "heard": "Four kilometers down We came to a mountain Or so we thought. Then it moved."
+ },
+ "3a": {
+  "seconds": 5.13,
+  "match": 1.0,
+  "pauses": [
+   1.24,
+   0.5
+  ],
+  "heard": "It was an animal. And on its back Somebody had built a city"
+ },
+ "3b": {
+  "seconds": 7.37,
+  "match": 1.0,
+  "pauses": [
+   0.76,
+   0.28
+  ],
+  "heard": "The seabed here never stops shaking. So the people had bred these giants to carry their cities above it"
+ },
+ "4a": {
+  "seconds": 3.61,
+  "match": 1.0,
+  "pauses": [
+   0.72
+  ],
+  "heard": "This was the last of them. its people were long gone"
+ },
+ "4b": {
+  "seconds": 7.75,
+  "match": 1.0,
+  "pauses": [
+   1.16,
+   0.48,
+   0.92
+  ],
+  "heard": "But it knew that we were there. One by one It put out its lights. We thought it was afraid of us."
+ },
+ "5": {
+  "seconds": 8.55,
+  "match": 0.86,
+  "pauses": [
+   0.88,
+   0.5,
+   0.88
+  ],
+  "heard": "These people breathed water they carved themselves in stone with a lamp in every hand I like touch the first one."
+ },
+ "6": {
+  "seconds": 4.63,
+  "match": 0.89,
+  "pauses": [
+   0.96
+  ],
+  "heard": "and the whole city woke up After 10,000 years"
+ },
+ "10": {
+  "seconds": 6.77,
+  "match": 1.0,
+  "pauses": [
+   0.58,
+   0.88,
+   0.76
+  ],
+  "heard": "There were no stairs They had never needed them. They swam home and every door was still open."
+ },
+ "7": {
+  "seconds": 7.11,
+  "match": 1.0,
+  "pauses": [
+   0.46,
+   1.04,
+   1.1
+  ],
+  "heard": "But further down Every window was sealed From the inside They had been hiding"
+ },
+ "8a": {
+  "seconds": 5.79,
+  "match": 1.0,
+  "pauses": [
+   0.8,
+   1.16
+  ],
+  "heard": "And at the bottom the last statues they ever made covering their lamps"
+ },
+ "8b": {
+  "seconds": 6.59,
+  "match": 1.0,
+  "pauses": [
+   1.0,
+   0.38,
+   0.38
+  ],
+  "heard": "They had put out the lights themselves. because something down here wakes up when it sees light"
+ },
+ "9a": {
+  "seconds": 7.55,
+  "match": 0.88,
+  "pauses": [
+   1.38,
+   0.92,
+   0.98
+  ],
+  "heard": "It was never the ground that shook It was another animal. fa l'arca turning in its sleep"
+ },
+ "9b": {
+  "seconds": 2.39,
+  "match": 1.0,
+  "pauses": [],
+  "heard": "And we had just turned every light back on."
+ }
+}

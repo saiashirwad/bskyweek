@@ -1,0 +1,11 @@
+const {dir,samples=16}=params;
+const sc=C.scene;
+sc.frame_set(1);
+sc.render.resolution_x=1280;sc.render.resolution_y=720;sc.render.resolution_percentage=100;
+sc.render.fps=24;sc.frame_start=1;sc.frame_end=240;sc.frame_step=1;
+sc.render.filepath=dir+'/frames/frame_';
+sc.eevee.taa_render_samples=samples;
+const health=await ba.scene.validate({});
+const projection=await ba.camera.project({objects:['Seal','vessel'],exact:true});
+await ba.session.save({path:dir+'/scene.blend'});
+return {samples,health,projection};

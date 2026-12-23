@@ -1,0 +1,47 @@
+// Debris rolls independently of the wrecks. All trajectories are absolute
+// and each tumble is tied to the local steepness of the same rising shelf.
+async function landslide(ruin){
+ const R=rng(4325),parts=[];
+ for(let j=0;j<5;j++){
+  const h=new Geo();
+  const H=R.range(28,72),r=R.range(8,16);
+  h.lathe([[r,-H*.48],[r,-H*.28],[r*.83,-H*.25],[r*.77,H*.23],[r*.91,H*.29],[r*.91,H*.32],[r*.75,H*.33],[r*.74,H*.42]],9);
+  for(let k=0;k<6;k++){
+   const a=TAU*k/6;
+   h.box(.59*r*cos(a),.59*r*sin(a),H*.39,.53*r,.49*r,H*R.range(.21,.51));
+  }
+  const o=await toObject(h,'Fallen house '+j,{mats:[ruin],sharp:35});
+  parts.push([o,H,r]);
+ }
+ for(let j=0;j<72;j++){
+  const [o,H,r]=parts[j<5?j:R.int(0,4)],body=j<5?o:o.copy();
+  if(j>=5){C.scene.collection.objects.link(body);body.animation_data_clear();}
+  const side=j<51?-1:1;
+  const sc=side<0?R.range(.89,1.63):R.range(.57,1.05);
+  const start=R.int(177,239),phase=R.range(.1,.41);
+  const duration=R.int(96,155);
+  const S=side<0?R.range(-4050,-1760):R.range(2030,3490);
+  const T=side<0?R.range(249,1448):R.range(-860,-116);
+  const az=R.range(.68,1.37),length=R.range(305,1250);
+  const ori=R.range(-.39,.39),spin=R.range(.78,1.41),dive=R.range(0,1);
+  body.scale=[sc,sc,sc];body.rotation_euler=[ori,phase,axis+az*.33];
+  const rows=[];
+  for(let f=1;f<=327;f+=6){
+   let m=1;
+   while(m<travel.length-1&&travel[m][0]<f)m++;
+   const [f0,k0]=travel[m-1],[f1,k1]=travel[m];
+   const k=k0+(k1-k0)*(f-f0)/(f1-f0);
+   const fall=smooth(start,start+duration,f);
+   const s=S+side*length*fall,d=T+sin(az)*length*fall*.57;
+   const a=phase+spin*fall*7.2*side;
+   const lift=rise(s,d)*k;
+   const skid=H*.38*sc*abs(cos(a))+r*sc*abs(sin(a));
+   const sink=smooth(193,254,f)*(104+44*dive);
+   const z=sand(s,d)+1910*lift+skid-8*sc+51*sin(fall*9)**2-sink;
+   const p=xyz(s,d,z);p[0]+=205*lift;p[1]+=87*lift;
+   rows.push([f,p,a]);
+  }
+  for(let i=0;i<3;i++)key(body,'location',i,rows.map(([f,p])=>[f,p[i]]));
+  key(body,'rotation_euler',1,rows.map(([f,p,a])=>[f,a]));
+ }
+}

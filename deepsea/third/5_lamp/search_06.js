@@ -1,0 +1,62 @@
+import bpy from 'bpy';
+import {Geo,material,toObject,smooth,TAU,V,lerp} from 'core.js';
+import {keys,travel} from 'motion.js';
+import {Vector} from 'mathutils';
+import {prop} from './avenue.js';
+import {light} from 'sea.js';
+const {sin,cos}=Math;
+const ivory=[1,.892,.712];
+const D=bpy.data,C=bpy.context;
+const blend=(a,b,t)=>a.map((x,i)=>lerp(x,b[i],t));
+export async function visitor(root,{pos,face,local},opts){
+ const hull=D.libraries.load(root+'/assets/vessel.blend',{objects:['vessel']}).objects[0];C.scene.collection.objects.link(hull);
+ const steel=(name,c,r)=>material(name,N=>N.out(N.fog(N.bsdf({'Base Color':c,Metallic:.42,Roughness:r}))));
+ const hot=(name,e)=>material(name,N=>N.out(N.emit(ivory,e)));
+ const mats=[steel('Enamel',[.04,.067,.078],.36),steel('Rubber',[.006,.01,.012],.6),hot('Running light',12),hot('Beacon',.48),steel('Canopy',[.018,.037,.044],.18),hot('Cabin',.4)];
+ mats.forEach((m,i)=>{hull.material_slots[i].material=m});
+ const scale=opts.scale??.317;
+ hull.scale=[scale,scale,scale];
+ const flight=t=>[-1.41+8.75*(1-(1-t/15)**2),-10+t*.274,20.4+6.14*smooth(-1,10,t)+.12*sin(t*1.23)];
+ const move=(o,fn,path='location')=>travel(o,1,312,(_,f)=>fn((f-1)/24),{path,step:2});
+ move(hull,flight);
+ move(hull,t=>[.076+.13*sin(t*.29),.034*sin(.65*t),-1.46+.22*smooth(6,13,t)],'rotation_euler');
+ const target=t=>{
+  const hem=local(-.74,1.13,2.42),arm=local(-1.28,1.38,4.84),chin=local(-.42,.88,7.81);
+  const sleeve=blend(hem,arm,smooth(-.6,3.28,t));
+  const brow=blend(blend(sleeve,chin,smooth(2.72,4.8,t)),face,smooth(4.48,5.71,t));
+  return blend(brow,pos,smooth(5.87,7.63,t));
+ };
+ const lens=t=>V.add(flight(t),[scale*.98,scale*.23,scale*.39]);
+ const delta=t=>Vector(target(t)).sub(Vector(lens(t)));
+ const aim=t=>delta(t).to_track_quat('-Z','Y').to_euler().toArray();
+ const width=t=>5.35-1.83*smooth(2.27,3.65,t)+1.25*smooth(3.78,5.31,t)-1.86*smooth(5.65,7.35,t);
+ const beam=t=>1-.85*smooth(7.86,9.56,t);
+ const attr=(N,k)=>N.attr(k,'VIEW_LAYER').fac;
+ const samples=fn=>Array.from({length:312},(_,j)=>[j+1,fn(j/24)]);
+ prop('seeking',samples(beam));
+ prop('span',samples(t=>delta(t).length));
+ for(let i=0;i<3;i++)prop('axis'+i,samples(t=>delta(t).normalized().toArray()[i]));
+ const m=material('Salt in the beam',N=>{
+  const d=N.dat().b,axis=N.comb(...[0,1,2].map(i=>attr(N,'axis'+i)));
+  const dot=N.vmath('DOT_PRODUCT',axis,N.geom('Incoming'));
+  const angle=N.abs(N.vmath('DOT_PRODUCT',N.geom('Normal'),N.geom('Incoming')));
+  const chord=N.map(N.over(angle,N.math('SQRT',N.max(.05,N.minus(1,N.times(dot,dot))))),0,1);
+  const l=N.times(d,attr(N,'span'));
+  const fall=N.over(.24,N.plus(1,N.times(.042,N.times(l,l))));
+  const mist=N.map(N.noise(N.geom('Position'),.73,4,.57).fac,.25,.77,.68,1.32);
+  const fade=N.times(N.map(d,0,.008),N.map(d,.74,1,1,0,'SMOOTHSTEP'));
+  const fog=N.times(N.plus(fall,N.times(.048,N.minus(1,d))),N.times(fade,mist));
+  const v=N.times(N.times(N.pow(chord,7.5),fog),attr(N,'seeking'));
+  N.out(N.adds(N.glass0(),N.emit(ivory,N.times(v,opts.mist??.73))));
+ },{blend:true,shadow:false});
+ const g=new Geo();g.surf(56,54,(u,v)=>[(.011+.989*v)*cos(u*TAU),(.011+.989*v)*sin(u*TAU),-v,u,v,0,0],{wrapU:true});
+ const cone=await toObject(g,'Search cone',{mats:[m]});cone.visible_shadow=false;
+ const spot=light('SPOT','Sounding',lens(0),{color:ivory,blend:.93,size:.21,shadow:true,range:88});
+ for(const o of [cone,spot]){move(o,lens);move(o,aim,'rotation_euler')}
+ move(cone,t=>[width(t),width(t),delta(t).length*1.08],'scale');
+ keys(spot.data,'spot_size',samples(t=>2*Math.atan2(width(t),delta(t).length)),{ease:'LINEAR'});
+ keys(spot.data,'energy',samples(t=>(opts.search??164)*delta(t).length**2*beam(t)),{ease:'LINEAR'});
+ const glow=light('POINT','Hull glint',[0,0,0],{energy:1.87,size:.15,color:ivory,shadow:false,range:1.67});move(glow,lens);
+ const crystal=new Geo();crystal.sphere(0,0,0,.087,20,12);
+ const bulb=await toObject(crystal,'Sounding | lens',{mats:[hot('Hot glass',30)]});bulb.visible_shadow=false;move(bulb,lens);
+}

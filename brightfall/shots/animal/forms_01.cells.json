@@ -1,0 +1,59 @@
+{
+  "cells": [
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 0,
+      "frame": 0,
+      "index": 0,
+      "label": "F000",
+      "mean_luma": 0.2862,
+      "near_black": 0.0,
+      "rect": [
+        2,
+        2,
+        640,
+        360
+      ],
+      "row": 0,
+      "time": -0.04
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 1,
+      "frame": 1,
+      "index": 1,
+      "label": "F001",
+      "mean_luma": 0.276,
+      "near_black": 0.0021,
+      "rect": [
+        644,
+        2,
+        640,
+        360
+      ],
+      "row": 0,
+      "time": 0.0
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 2,
+      "frame": 2,
+      "index": 2,
+      "label": "F002",
+      "mean_luma": 0.253,
+      "near_black": 0.0,
+      "rect": [
+        1286,
+        2,
+        640,
+        360
+      ],
+      "row": 0,
+      "time": 0.04
+    }
+  ],
+  "sheet": "/Users/texoport/.t3/projects/bskyweek/brightfall/shots/animal/forms_01.png"
+}

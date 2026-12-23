@@ -1,0 +1,15 @@
+import {Vector} from 'mathutils';
+import {V} from './core.js';
+const {dir,id,source='ridge',level=6,dist=166,yaw=.404,z=-5.6,x=0,width=960,samples=10}=params;
+if(source)await ba.session.open({path:dir+'/'+source+'.blend'});
+const sc=C.scene,cam=sc.camera,r=sc.render;
+const arm=Math.sqrt(dist*dist-(level-6)**2);
+const p=[x+arm*Math.sin(yaw),arm*Math.cos(yaw),level],q=[x,0,z];
+cam.location=p;cam.rotation_euler=Vector(V.sub(q,p)).to_track_quat('-Z','Y').to_euler();
+['eye_x','eye_y','eye_z'].forEach((key,i)=>{sc[key]=p[i]});
+sc.eevee.taa_render_samples=samples;r.resolution_x=width;r.resolution_y=width*9/16;
+for(const [name,e] of Object.entries(params.energy??{}))D.objects.get(name).data.energy=e;
+sc.frame_set(133);C.view_layer.update();
+if(params.save)await ba.session.save({path:dir+'/'+params.save+'.blend'});
+const f=await ba.render.frame({path:dir+'/'+(params.prefix??'ridge_')+id+'.png'});
+return {p,ms:f.render_ms,luma:f.stats.mean_luma};

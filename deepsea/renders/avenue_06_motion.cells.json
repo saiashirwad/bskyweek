@@ -1,0 +1,149 @@
+{
+  "cells": [
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 0,
+      "frame": 1,
+      "index": 0,
+      "label": "F001",
+      "mean_luma": 0.0825,
+      "near_black": 0.0221,
+      "rect": [
+        2,
+        2,
+        640,
+        360
+      ],
+      "row": 0,
+      "time": 0.0
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 1,
+      "frame": 60,
+      "index": 1,
+      "label": "F060",
+      "mean_luma": 0.0836,
+      "near_black": 0.02,
+      "rect": [
+        644,
+        2,
+        640,
+        360
+      ],
+      "row": 0,
+      "time": 1.97
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 2,
+      "frame": 85,
+      "index": 2,
+      "label": "F085",
+      "mean_luma": 0.0973,
+      "near_black": 0.0168,
+      "rect": [
+        1286,
+        2,
+        640,
+        360
+      ],
+      "row": 0,
+      "time": 2.8
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 3,
+      "frame": 125,
+      "index": 3,
+      "label": "F125",
+      "mean_luma": 0.1193,
+      "near_black": 0.0154,
+      "rect": [
+        1928,
+        2,
+        640,
+        360
+      ],
+      "row": 0,
+      "time": 4.13
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 0,
+      "frame": 165,
+      "index": 4,
+      "label": "F165",
+      "mean_luma": 0.1289,
+      "near_black": 0.0177,
+      "rect": [
+        2,
+        364,
+        640,
+        360
+      ],
+      "row": 1,
+      "time": 5.47
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 1,
+      "frame": 200,
+      "index": 5,
+      "label": "F200",
+      "mean_luma": 0.1518,
+      "near_black": 0.0128,
+      "rect": [
+        644,
+        364,
+        640,
+        360
+      ],
+      "row": 1,
+      "time": 6.63
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 2,
+      "frame": 240,
+      "index": 6,
+      "label": "F240",
+      "mean_luma": 0.2174,
+      "near_black": 0.004,
+      "rect": [
+        1286,
+        364,
+        640,
+        360
+      ],
+      "row": 1,
+      "time": 7.97
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 3,
+      "frame": 288,
+      "index": 7,
+      "label": "F288",
+      "mean_luma": 0.2267,
+      "near_black": 0.0022,
+      "rect": [
+        1928,
+        364,
+        640,
+        360
+      ],
+      "row": 1,
+      "time": 9.57
+    }
+  ],
+  "sheet": "/Users/texoport/.t3/projects/bskyweek/deepsea/renders/avenue_06_motion.png"
+}

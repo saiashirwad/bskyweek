@@ -1,0 +1,47 @@
+ // Integrate scattered light about the nearest point on the optical
+ // axis for this eye ray. The proxy skin lies outside the penumbra.
+ for(let i=0;i<3;i++)prop('lens'+i,samples(t=>lens(t)[i]));
+ prop('beamRadius',samples(width));
+ prop('siltTime',samples(t=>t));
+ const vec=(N,k)=>N.comb(...[0,1,2].map(i=>attr(N,k+i)));
+ function field(N,p,view){
+  const dot=(a,b)=>N.vmath('DOT_PRODUCT',a,b),sub=(a,b)=>N.vmath('SUBTRACT',a,b),scale=(a,s)=>N.vmath('SCALE',a,undefined,s);
+  const axis=vec(N,'axis'),d=sub(p,vec(N,'lens'));
+  const c=dot(axis,view),q=dot(d,view);
+  const z=N.over(N.minus(dot(d,axis),N.times(c,q)),N.max(.001,N.minus(1,N.times(c,c))));
+  const near=scale(view,N.minus(q,N.times(z,c)));
+  const r=N.vmath('LENGTH',sub(sub(d,near),scale(axis,z)));
+  const t=N.over(z,attr(N,'span'));
+  const w=N.max(.04,N.plus(.061,N.times(t,attr(N,'beamRadius'))));
+  const rho=N.over(r,w);
+  const radial=N.times(N.exp(N.times(-3.56,N.times(rho,rho))),N.map(rho,.57,1,1,0,'SMOOTHSTEP'));
+  const depth=N.times(N.map(t,0,.012),N.map(t,.51,.953,1,0,'SMOOTHSTEP'));
+  const brightness=N.over(.39,N.pow(N.plus(1,N.times(.139,N.max(0,z))),1.78));
+  return {near:sub(p,near),depth,radial,brightness};
+ }
+ const m=material('Salt in the beam',N=>{
+  const {near,radial,depth,brightness}=field(N,N.geom('Position'),N.geom('Incoming'));
+  const water=N.vmath('SUBTRACT',near,N.vmath('SCALE',[.071,.024,-.053],undefined,attr(N,'siltTime')));
+  const cloud=N.map(N.noise(water,.76,4,.58).fac,.18,.81,.52,1.47);
+  const grit=N.map(N.noise(water,9.52,2,.57).fac,.28,.71,.62,1.26);
+  const light=N.times(N.times(radial,depth),N.times(brightness,attr(N,'seeking')));
+  const fog=N.times(N.times(cloud,grit),light);
+  N.out(N.adds(N.glass0(),N.emit(ivory,N.times(fog,opts.mist??.96))));
+ },{blend:true,shadow:false});
+ const flecks=material('Drifting through the white lamp',N=>{
+  const p=N.geom('Position'),d=N.vmath('SUBTRACT',p,vec(N,'lens')),a=vec(N,'axis');
+  const z=N.vmath('DOT_PRODUCT',d,a),t=N.over(z,attr(N,'span'));
+  const r=N.vmath('LENGTH',N.vmath('SUBTRACT',d,N.vmath('SCALE',a,undefined,z)));
+  const w=N.max(.09,N.times(t,attr(N,'beamRadius')));
+  const fade=N.times(N.map(t,0,.15),N.map(t,.59,.96,1,0));
+  const power=N.times(N.times(fade,N.map(r,0,w,1,0,'SMOOTHSTEP')),attr(N,'seeking'));
+  N.out(N.adds(N.glass0(),N.emit(ivory,N.times(1.43,power))));
+ },{blend:true,shadow:false});
+ const fleck=new Geo(),R=rng(418);
+ for(let j=0;j<4060;j++){
+  const t=R.range(0,10),u=R.range(.08,.93),p=blend(lens(t),target(t),u);
+  const r=.85+u;
+  fleck.sphere(p[0]+r*R.gauss(),p[1]+r*R.gauss(),p[2]+r*R.gauss(),R.range(.005,.023),5,3);
+ }
+ const dust=await toObject(fleck,'Disturbed silt',{mats:[flecks]});dust.visible_shadow=false;
+ move(dust,t=>[(t-5)*.071,(t-5)*.024,(5-t)*.053]);

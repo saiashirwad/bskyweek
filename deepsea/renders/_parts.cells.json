@@ -1,0 +1,74 @@
+{
+  "cells": [
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 0,
+      "frame": null,
+      "index": 0,
+      "label": "_p_gate.png",
+      "mean_luma": 0.2829,
+      "near_black": 0.3999,
+      "rect": [
+        2,
+        2,
+        960,
+        540
+      ],
+      "row": 0
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 1,
+      "frame": 2,
+      "index": 1,
+      "label": "F002",
+      "mean_luma": 0.375,
+      "near_black": 0.1188,
+      "rect": [
+        964,
+        2,
+        960,
+        540
+      ],
+      "row": 0,
+      "time": 0.03
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 0,
+      "frame": null,
+      "index": 2,
+      "label": "_p_tower.png",
+      "mean_luma": 0.0649,
+      "near_black": 0.8685,
+      "rect": [
+        2,
+        544,
+        960,
+        540
+      ],
+      "row": 1
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 1,
+      "frame": null,
+      "index": 3,
+      "label": "_p_lev.png",
+      "mean_luma": 0.0405,
+      "near_black": 0.911,
+      "rect": [
+        964,
+        544,
+        960,
+        540
+      ],
+      "row": 1
+    }
+  ],
+  "sheet": "/Users/texoport/.t3/projects/bskyweek/deepsea/renders/_parts.png"
+}

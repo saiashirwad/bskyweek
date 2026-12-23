@@ -1,0 +1,1 @@
+return {obs:Array.from(C.scene.objects).map(o=>[o.name,o.type,o.parent?.name,o.location.toArray().map(a=>+a.toFixed(1)),o.data?.vertices?.length,o.data?.materials?.keys()]), mats:Array.from(D.materials).map(m=>m.name)};

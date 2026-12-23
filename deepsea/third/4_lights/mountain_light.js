@@ -1,0 +1,12 @@
+import {dsl} from 'core.js';
+const s=C.scene,nt=s.world.node_tree,N=dsl(nt);
+const bg=Array.from(nt.nodes).find(n=>n.type==='BACKGROUND'),c=bg.inputs[0].links[0].from_socket,old=bg.inputs[1].links[0].from_socket;
+const dir=N.vmath('NORMALIZE',N.coord('Generated'));
+const pale=N.map(N.noise(N.vmath('MULTIPLY',dir,[8,3,2.4]),.83,4,.62,.3).fac,.29,.72,.67,1.25);
+const deeper=N.vmath('SCALE',[.0018,.022,.031],undefined,pale);
+N.put(bg,0,N.vmath('ADD',deeper,N.vmath('SCALE',c,undefined,old)));nt.links.remove(bg.inputs[1].links[0]);bg.inputs[1].default_value=1;
+s.camera.data.shift_y=-.019;
+const m=D.materials.get('Settled dust | slipping curtains'),U=dsl(m.node_tree);
+const em=m.node_tree.nodes.get('Emission');
+U.put(em,1,U.times(em.inputs[1].links[0].from_socket,U.map(U.attr('runoff','VIEW_LAYER').fac,1.92,4.39,1,.62,'SMOOTHSTEP')));
+return s.camera.data.shift_y;

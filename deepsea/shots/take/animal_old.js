@@ -1,0 +1,1 @@
+return Array.from(C.scene.objects).filter(o=>o.hide_render||o.name.includes('Outer wards')).map(o=>[o.name,o.parent?.name,o.location.toArray(),o.type==='MESH'?[o.data.vertices.length,Array.from(o.data.shape_keys?.key_blocks??[]).map(s=>[s.name,s.value]),Array.from(o.data.materials).map(m=>m.name)]:null]);

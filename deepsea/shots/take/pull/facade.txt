@@ -1,0 +1,11 @@
+// Match the avenue's mineral rind in world units on the new masonry.
+for(const name of ['Near | marl','Near | weed']){
+ const mat=D.materials.get(name);if(!mat)continue;
+ const nt=mat.node_tree,N=dsl(nt),mix=close(N);
+ const stone=nt.nodes.get('Principled BSDF'),base=stone.inputs.get('Base Color').links[0].from_socket;
+ N.put(stone,'Base Color',N.vmath('SCALE',base,undefined,N.minus(1,N.times(mix,params.recess??.75))));
+ N.put(stone,'Specular IOR Level',N.times(.5,N.minus(1,N.times(.92,mix))));
+ for(const n of Array.from(nt.nodes))if(n.type==='BUMP'){
+  N.put(n,'Distance',n.inputs.get('Distance').default_value*scale);
+ }
+}

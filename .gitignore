@@ -1,0 +1,17 @@
+# Too large for git. The films, the final scenes, the models, the sound and the design pictures are attached to the release.
+*.png
+*.blend
+*.blend1
+*.ply
+*.wav
+*.mp4
+*.m4a
+
+# Leftovers of running the scripts
+*.log
+*.err
+*.ok
+*.part
+__pycache__/
+.DS_Store
+deepsea/edit/NIGHT

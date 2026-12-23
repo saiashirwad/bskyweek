@@ -1,0 +1,10 @@
+import {avenue} from './avenue.js';
+import {frame} from './camera.js';
+import {visitor} from './search.js';
+import {proof} from 'proof.js';
+await ba.session.open({path:params.dir+'/source.blend'});
+const hero=await avenue(params);
+frame(params);
+await visitor(params.root,hero,params);
+C.view_layer.update();
+return {at:hero.pos,face:hero.face,proof:await proof(params,265)};

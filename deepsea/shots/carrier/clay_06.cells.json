@@ -1,0 +1,77 @@
+{
+  "cells": [
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 0,
+      "frame": 0,
+      "index": 0,
+      "label": "F000",
+      "mean_luma": 0.2444,
+      "near_black": 0.0,
+      "rect": [
+        2,
+        2,
+        480,
+        270
+      ],
+      "row": 0,
+      "time": -0.04
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 1,
+      "frame": 1,
+      "index": 1,
+      "label": "F001",
+      "mean_luma": 0.3094,
+      "near_black": 0.0002,
+      "rect": [
+        484,
+        2,
+        480,
+        270
+      ],
+      "row": 0,
+      "time": 0.0
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 0,
+      "frame": 2,
+      "index": 2,
+      "label": "F002",
+      "mean_luma": 0.2267,
+      "near_black": 0.0,
+      "rect": [
+        2,
+        274,
+        480,
+        270
+      ],
+      "row": 1,
+      "time": 0.04
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 1,
+      "frame": 3,
+      "index": 3,
+      "label": "F003",
+      "mean_luma": 0.2532,
+      "near_black": 0.0,
+      "rect": [
+        484,
+        274,
+        480,
+        270
+      ],
+      "row": 1,
+      "time": 0.08
+    }
+  ],
+  "sheet": "/Users/texoport/.t3/projects/bskyweek/deepsea/shots/carrier/clay_06.png"
+}

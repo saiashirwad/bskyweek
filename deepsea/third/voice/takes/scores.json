@@ -1,0 +1,90 @@
+{
+ "Rasalgethi_11": {
+  "accent": "Modern RP / Standard Southern British",
+  "british_strength_0_10": 8.5,
+  "gravitas_0_10": 8.0,
+  "natural_0_10": 8.5,
+  "theatrical_0_10": 2.5,
+  "consistent_voice": true,
+  "missing_or_changed_words": "0:05 'I'm' instead of 'I am'; 0:07 'I've' instead of 'I have'",
+  "problems": "none",
+  "seconds": 131.01166666666666
+ },
+ "Rasalgethi_12": {
+  "accent": "Contemporary RP / Standard Southern British",
+  "british_strength_0_10": 8.5,
+  "gravitas_0_10": 7.5,
+  "natural_0_10": 7.0,
+  "theatrical_0_10": 5.0,
+  "consistent_voice": true,
+  "missing_or_changed_words": "none",
+  "problems": "none",
+  "seconds": 107.24166666666666
+ },
+ "Rasalgethi_13": {
+  "accent": "English RP / Contemporary RP",
+  "british_strength_0_10": 9.5,
+  "gravitas_0_10": 8.5,
+  "natural_0_10": 7.5,
+  "theatrical_0_10": 5.0,
+  "consistent_voice": true,
+  "missing_or_changed_words": "none",
+  "problems": "none",
+  "seconds": 117.15166666666667
+ },
+ "Rasalgethi_14": {
+  "accent": "Standard Southern British (RP)",
+  "british_strength_0_10": 9.5,
+  "gravitas_0_10": 8.0,
+  "natural_0_10": 7.5,
+  "theatrical_0_10": 5.5,
+  "consistent_voice": true,
+  "missing_or_changed_words": "00:54 'breathe' instead of 'breathed'",
+  "problems": "00:54 'breathed' spoken without the final dental stop as present-tense 'breathe'",
+  "seconds": 108.31166666666667
+ },
+ "Rasalgethi_15": {
+  "accent": "Contemporary RP / Standard Southern British",
+  "british_strength_0_10": 10.0,
+  "gravitas_0_10": 8.0,
+  "natural_0_10": 8.5,
+  "theatrical_0_10": 3.0,
+  "consistent_voice": true,
+  "missing_or_changed_words": "none",
+  "problems": "none",
+  "seconds": 118.33166666666666
+ },
+ "Rasalgethi_16": {
+  "accent": "Standard Southern British (Contemporary RP)",
+  "british_strength_0_10": 9.5,
+  "gravitas_0_10": 8.5,
+  "natural_0_10": 8.5,
+  "theatrical_0_10": 3.0,
+  "consistent_voice": true,
+  "missing_or_changed_words": "Omitted 'and' before 'I have been asked' (00:07); changed 'We had come' to 'We'd come' (00:20).",
+  "problems": "Prominent, heavy breath intakes during pauses throughout (notably at 00:15, 00:32, 00:39, and 01:10); pronunciation and phonology are otherwise authentic and fault-free.",
+  "seconds": 120.98166666666667
+ },
+ "Rasalgethi_17": {
+  "accent": "Contemporary RP / Standard Southern British",
+  "british_strength_0_10": 9.5,
+  "gravitas_0_10": 8.5,
+  "natural_0_10": 7.0,
+  "theatrical_0_10": 6.5,
+  "consistent_voice": true,
+  "missing_or_changed_words": "none",
+  "problems": "none",
+  "seconds": 118.62166666666667
+ },
+ "Rasalgethi_18": {
+  "accent": "Contemporary RP / Standard Southern British",
+  "british_strength_0_10": 9.5,
+  "gravitas_0_10": 8.5,
+  "natural_0_10": 7.0,
+  "theatrical_0_10": 6.5,
+  "consistent_voice": true,
+  "missing_or_changed_words": "none",
+  "problems": "none",
+  "seconds": 124.51166666666667
+ }
+}

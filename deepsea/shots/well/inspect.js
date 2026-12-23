@@ -1,0 +1,3 @@
+const vals=(nt)=>Array.from(nt.nodes).filter(n=>['ShaderNodeMath','ShaderNodeMapRange','ShaderNodeEmission','ShaderNodeMix','ShaderNodeVectorMath'].includes(n.bl_idname)).map(n=>[n.name,...Array.from(n.inputs).filter(i=>i.enabled&&!i.is_linked).map(i=>i.type==='VALUE'?+i.default_value.toFixed(4):i.type==='RGBA'||i.type==='VECTOR'?i.default_value.toArray().map(x=>+x.toFixed(3)):i.type)]);
+const sc=C.scene;
+return {lights:Array.from(D.objects).filter(o=>o.type==='LIGHT').map(o=>[o.name,o.data.energy]),fog:vals(D.node_groups.get('DeepFog')),bell:vals(D.materials.get('Lantern bell Nacre').node_tree),orb:vals(D.materials.get('Warden lamp').node_tree),cam:sc.camera.location.toArray(),sky:sc['openSea'],nose:sc['nose']};

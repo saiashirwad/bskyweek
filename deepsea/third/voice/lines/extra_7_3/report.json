@@ -1,0 +1,55 @@
+{
+ "1": {
+  "seconds": 5.87,
+  "match": 0.13,
+  "pauses": [
+   0.7
+  ],
+  "heard": "My name is Edmund Hale. I was the geologist on the second survey,"
+ },
+ "2": {
+  "seconds": 3.63,
+  "match": 0.3,
+  "pauses": [
+   1.0
+  ],
+  "heard": "what we found I shall try not to embroider it."
+ },
+ "6": {
+  "seconds": 3.93,
+  "match": 1.0,
+  "pauses": [
+   0.88
+  ],
+  "heard": "Ten thousand years. And it still worked,"
+ },
+ "10": {
+  "seconds": 6.31,
+  "match": 0.88,
+  "pauses": [
+   0.84,
+   1.22
+  ],
+  "heard": "They had never needed them. they swam home. And every door was still open."
+ },
+ "7": {
+  "seconds": 8.87,
+  "match": 1.0,
+  "pauses": [
+   0.72,
+   1.1,
+   1.14
+  ],
+  "heard": "We followed the light down and found where they had all gone, Every window was sealed. From the inside."
+ },
+ "8a": {
+  "seconds": 6.81,
+  "match": 1.0,
+  "pauses": [
+   0.9,
+   1.22,
+   0.28
+  ],
+  "heard": "And at the bottom The last statues they ever made hiding the light in their hands."
+ }
+}

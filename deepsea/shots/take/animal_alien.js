@@ -1,0 +1,15 @@
+import {spall} from './animal_silt.js';
+import {veil} from './animal_veil.js';
+import {wide} from './rig.js';
+import {trench} from './animal_trench.js';
+import {garden} from './animal_reef.js';
+import {shoal} from './animal_plankton.js';
+import {organs} from './animal_pores.js';
+await ba.session.open({path:params.dir+'/animal_final.blend'});
+const K=D.objects.get('Kingdom'),sc=C.scene;
+const rig=wide(),ruins=await trench(K),reef=await garden(K),medusae=await shoal(K),lights=await organs(),film=await veil(K),silt=await spall(K);
+sc.frame_set(961);C.view_layer.update();
+const validation=await ba.scene.validate({});
+sc.frame_set(577);C.view_layer.update();
+await ba.session.save({path:params.dir+'/animal_alien.blend'});
+return {silt,film,rig,ruins,reef,medusae,lights,validation};

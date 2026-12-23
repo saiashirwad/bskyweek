@@ -1,0 +1,10 @@
+import {Geo,material,toObject} from 'core.js';
+const g=new Geo();
+for(const x of [-.41,.41])g.sphere(x,.86,.576,.075,12,8);
+const mat=material('Lamp | wet rim',N=>N.out(N.fog(N.emit([1,.86,.66],N.times(6,N.attr('lampPower','VIEW_LAYER').fac)))));
+const o=await toObject(g,'Lamp | wet rim',{mats:[mat]});o.parent=D.objects.get('Descent');o.visible_shadow=false;
+const cleft=D.lights.get('Cleft');
+cleft.spot_blend=.67;cleft.spot_size=.188;
+C.scene.frame_set(97);
+await ba.session.save({path:params.dir+'/scene.blend'});
+return true;

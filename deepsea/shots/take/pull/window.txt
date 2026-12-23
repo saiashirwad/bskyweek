@@ -1,0 +1,4 @@
+// Extinguish the amber in the upper windows as the procession recedes.
+// Only the keyed emission of the tenements uses this property.
+const windowCurve=sc.animation_data.action.fcurve_ensure_for_datablock(sc,'["high_windows"]');
+sceneKey('high_windows',[[391,windowCurve.evaluate(391)],[450,windowCurve.evaluate(450)],[462,2.72],[476,1.59],[489,.52],[500,.10],[510,0]]);

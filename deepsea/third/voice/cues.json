@@ -1,0 +1,362 @@
+[
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/1.wav",
+  "part": [
+   0.0,
+   5.71
+  ],
+  "at": 1.0,
+  "shot": 1,
+  "local": 1.0,
+  "ends_local": 6.71
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/2.wav",
+  "part": [
+   0.0,
+   4.18
+  ],
+  "at": 9.05,
+  "shot": 2,
+  "local": 1.3,
+  "ends_local": 5.48
+ },
+ {
+  "db": 1.5,
+  "file": "lines/Rasalgethi_12/2.wav",
+  "part": [
+   4.78,
+   6.13
+  ],
+  "at": 16.2,
+  "shot": 2,
+  "local": 8.45,
+  "ends_local": 9.8
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/3a.wav",
+  "part": [
+   0.0,
+   1.04
+  ],
+  "at": 18.85,
+  "shot": 3,
+  "local": 1.1,
+  "ends_local": 2.14
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/3a.wav",
+  "part": [
+   1.6,
+   4.41
+  ],
+  "at": 21.75,
+  "shot": 3,
+  "local": 4.0,
+  "ends_local": 6.81
+ },
+ {
+  "db": 1.3,
+  "file": "lines/Rasalgethi_12/3b.wav",
+  "part": [
+   0.0,
+   6.43
+  ],
+  "at": 25.15,
+  "shot": 3,
+  "local": 7.4,
+  "ends_local": 13.83
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/4a.wav",
+  "part": [
+   0.0,
+   3.95
+  ],
+  "at": 32.017,
+  "shot": 4,
+  "local": 0.35,
+  "ends_local": 4.3
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/4b.wav",
+  "part": [
+   0.0,
+   1.58
+  ],
+  "at": 36.417,
+  "shot": 4,
+  "local": 4.75,
+  "ends_local": 6.33
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/4b.wav",
+  "part": [
+   2.24,
+   4.5
+  ],
+  "at": 38.167,
+  "shot": 4,
+  "local": 6.5,
+  "ends_local": 8.76
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/4b.wav",
+  "part": [
+   5.2,
+   6.59
+  ],
+  "at": 42.767,
+  "shot": 4,
+  "local": 11.1,
+  "ends_local": 12.49
+ },
+ {
+  "db": 0,
+  "file": "lines/clear_5_4/5.wav",
+  "part": [
+   0.0,
+   6.12
+  ],
+  "at": 44.875,
+  "shot": 5,
+  "local": 0.5,
+  "ends_local": 6.62
+ },
+ {
+  "db": 0,
+  "file": "lines/clear_5_4/5.wav",
+  "part": [
+   7.24,
+   9.67
+  ],
+  "at": 51.225,
+  "shot": 5,
+  "local": 6.85,
+  "ends_local": 9.28
+ },
+ {
+  "db": 0.5,
+  "file": "lines/Rasalgethi_12/6.wav",
+  "part": [
+   0.0,
+   2.12
+  ],
+  "at": 58.067,
+  "shot": 6,
+  "local": 1.9,
+  "ends_local": 4.02
+ },
+ {
+  "db": 2.5,
+  "file": "lines/Rasalgethi_12/6.wav",
+  "part": [
+   3.18,
+   5.31
+  ],
+  "at": 61.267,
+  "shot": 6,
+  "local": 5.1,
+  "ends_local": 7.23
+ },
+ {
+  "db": 2,
+  "file": "lines/extra_10_8/10.wav",
+  "part": [
+   0.15,
+   1.32
+  ],
+  "at": 67.733,
+  "shot": 10,
+  "local": 1.15,
+  "ends_local": 2.32
+ },
+ {
+  "db": 2,
+  "file": "lines/extra_10_8/10.wav",
+  "part": [
+   1.84,
+   3.0
+  ],
+  "at": 69.423,
+  "shot": 10,
+  "local": 2.84,
+  "ends_local": 4.0
+ },
+ {
+  "db": 3.5,
+  "file": "lines/extra_10_8/10.wav",
+  "part": [
+   3.8,
+   4.88
+  ],
+  "at": 71.383,
+  "shot": 10,
+  "local": 4.8,
+  "ends_local": 5.88
+ },
+ {
+  "db": 2,
+  "file": "lines/extra_10_8/10.wav",
+  "part": [
+   5.56,
+   7.75
+  ],
+  "at": 73.143,
+  "shot": 10,
+  "local": 6.56,
+  "ends_local": 8.75
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/7.wav",
+  "part": [
+   0.0,
+   2.46
+  ],
+  "at": 77.9,
+  "shot": 7,
+  "local": 2.4,
+  "ends_local": 4.86
+ },
+ {
+  "db": 1,
+  "file": "lines/Rasalgethi_12/7.wav",
+  "part": [
+   3.02,
+   4.2
+  ],
+  "at": 84.3,
+  "shot": 7,
+  "local": 8.8,
+  "ends_local": 9.98
+ },
+ {
+  "db": 1,
+  "file": "lines/Rasalgethi_12/7.wav",
+  "part": [
+   5.0,
+   6.05
+  ],
+  "at": 86.1,
+  "shot": 7,
+  "local": 10.6,
+  "ends_local": 11.65
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/8a.wav",
+  "part": [
+   0.0,
+   3.14
+  ],
+  "at": 88.367,
+  "shot": 8,
+  "local": 0.7,
+  "ends_local": 3.84
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/8a.wav",
+  "part": [
+   4.04,
+   5.25
+  ],
+  "at": 91.867,
+  "shot": 8,
+  "local": 4.2,
+  "ends_local": 5.41
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/8b.wav",
+  "part": [
+   0.0,
+   1.96
+  ],
+  "at": 94.167,
+  "shot": 8,
+  "local": 6.5,
+  "ends_local": 8.46
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/8b.wav",
+  "part": [
+   2.6,
+   5.23
+  ],
+  "at": 97.167,
+  "shot": 8,
+  "local": 9.5,
+  "ends_local": 12.13
+ },
+ {
+  "db": -1,
+  "file": "lines/Rasalgethi_12/9a.wav",
+  "part": [
+   0.0,
+   1.82
+  ],
+  "at": 100.983,
+  "shot": 9,
+  "local": 0.4,
+  "ends_local": 2.22
+ },
+ {
+  "db": -1,
+  "file": "lines/Rasalgethi_12/9a.wav",
+  "part": [
+   2.52,
+   3.8
+  ],
+  "at": 103.083,
+  "shot": 9,
+  "local": 2.5,
+  "ends_local": 3.78
+ },
+ {
+  "db": -1,
+  "file": "lines/Rasalgethi_12/9a.wav",
+  "part": [
+   4.24,
+   5.38
+  ],
+  "at": 104.533,
+  "shot": 9,
+  "local": 3.95,
+  "ends_local": 5.09
+ },
+ {
+  "db": 1,
+  "file": "lines/Rasalgethi_12/9a.wav",
+  "part": [
+   6.06,
+   7.37
+  ],
+  "at": 105.983,
+  "shot": 9,
+  "local": 5.4,
+  "ends_local": 6.71
+ },
+ {
+  "db": 0,
+  "file": "lines/Rasalgethi_12/9b.wav",
+  "part": [
+   0.0,
+   2.47
+  ],
+  "at": 114.033,
+  "shot": "black",
+  "local": 0.45,
+  "ends_local": 2.92
+ }
+]

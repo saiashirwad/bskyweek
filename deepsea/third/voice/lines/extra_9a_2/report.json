@@ -1,0 +1,48 @@
+{
+ "1": {
+  "seconds": 5.55,
+  "match": 0.13,
+  "pauses": [],
+  "heard": "My name is Edmund Hale. I was the geologist on the second survey."
+ },
+ "2": {
+  "seconds": 10.73,
+  "match": 0.16,
+  "pauses": [
+   0.68
+  ],
+  "heard": "I am 81 years old now and I have been asked to say as plainly as I can what we found. I shall try not to embroider it."
+ },
+ "8a": {
+  "seconds": 6.35,
+  "match": 1.0,
+  "pauses": [
+   0.64,
+   0.68
+  ],
+  "heard": "and at the bottom the last statues they ever made. covering their lamps"
+ },
+ "8b": {
+  "seconds": 3.57,
+  "match": 1.0,
+  "pauses": [
+   0.78
+  ],
+  "heard": "They hadn't lost the light. they had put it out"
+ },
+ "9a": {
+  "seconds": 5.79,
+  "match": 1.0,
+  "pauses": [
+   1.0,
+   0.36
+  ],
+  "heard": "It was never the ground that shook It was something turning in its sleep"
+ },
+ "9b": {
+  "seconds": 2.85,
+  "match": 1.0,
+  "pauses": [],
+  "heard": "and we had just turned everything back on"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "1": {
+  "seconds": 32.61,
+  "match": 0.07,
+  "pauses": [
+   0.44,
+   0.42,
+   0.56,
+   0.52,
+   0.32,
+   0.48,
+   0.32,
+   1.04,
+   0.46,
+   0.58,
+   0.3,
+   0.66
+  ],
+  "heard": "My name is Edmund Hale a very strong, old-fashioned, received pronunciation BBC archive interview plain, quiet, dry matter-of-fact unhurried He is not performing He is remembering My name is Edmund Hale I was the geologist on the second survey I am 81 years old now, and I have been asked to say, as plainly as I can, What we found I shall try not to embroider it."
+ },
+ "3b": {
+  "seconds": 1.97,
+  "match": 0.15,
+  "pauses": [],
+  "heard": "I shall try not to embroider it."
+ },
+ "4a": {
+  "seconds": 4.71,
+  "match": 1.0,
+  "pauses": [
+   0.86
+  ],
+  "heard": "This was the last of them. Its people were long gone"
+ },
+ "4b": {
+  "seconds": 8.19,
+  "match": 0.95,
+  "pauses": [
+   0.88,
+   0.42,
+   0.98
+  ],
+  "heard": "But he knew that we were there. One by one it put out its lights We thought it was afraid of us"
+ },
+ "5": {
+  "seconds": 9.87,
+  "match": 0.95,
+  "pauses": [
+   0.74,
+   0.44,
+   1.22
+  ],
+  "heard": "These people breathe water. they carved themselves in stone with a lamp in every hand, Then our searchlight touched the first one"
+ },
+ "6": {
+  "seconds": 4.55,
+  "match": 1.0,
+  "pauses": [
+   0.66
+  ],
+  "heard": "and the whole city woke up After ten thousand years"
+ }
+}

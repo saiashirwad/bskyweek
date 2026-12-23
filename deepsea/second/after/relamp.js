@@ -1,0 +1,10 @@
+import {accrete} from './crust.js';
+await ba.session.open({path:params.root+'/second/final/5.blend'});
+const g=D.objects.get('The lamp | buried glass'),old=D.objects.get('The lamp | old calcium');
+const center=g.location.toArray(),dims=g.dimensions.toArray();
+D.objects.remove(old,{do_unlink:true});
+const crust=await accrete(center);
+C.scene.frame_set(1);C.view_layer.update();
+const frame=await ba.render.frame({path:params.dir+'/look_'+params.id+'.png',width:1920,height:804,samples:16});
+if(frame.stats.is_blank)throw Error('Bad frame');
+return {center,dims,same:JSON.stringify([center,dims])===JSON.stringify([g.location.toArray(),g.dimensions.toArray()]),shell:crust.dimensions.toArray(),back:D.objects.get('Beyond').hide_render};

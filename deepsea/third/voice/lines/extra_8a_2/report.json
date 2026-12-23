@@ -1,0 +1,61 @@
+{
+ "1": {
+  "seconds": 6.13,
+  "match": 0.13,
+  "pauses": [
+   0.34
+  ],
+  "heard": "My name is Edmund Hale. I was the geologist on the second survey."
+ },
+ "2": {
+  "seconds": 24.35,
+  "match": 0.08,
+  "pauses": [
+   0.68,
+   1.24,
+   0.72,
+   0.88,
+   1.0
+  ],
+  "heard": "I am 81 years old now, and I have been asked to say, as plainly as I can, what we found. He is remembering My name is Edmund Hale I was the geologist on the second survey I am 81 years old now, and I have been asked to say, as plainly as I can, what we found I shall try not to embroider it."
+ },
+ "10": {
+  "seconds": 5.29,
+  "match": 1.0,
+  "pauses": [
+   0.84,
+   0.82
+  ],
+  "heard": "There were no stairs They had never needed them. They swam home,"
+ },
+ "7": {
+  "seconds": 12.03,
+  "match": 0.92,
+  "pauses": [
+   0.8,
+   0.6,
+   0.8,
+   0.76,
+   1.46
+  ],
+  "heard": "We followed the light down No damage Nobodies Only Windows Every one of them sealed. From the inside."
+ },
+ "8a": {
+  "seconds": 7.23,
+  "match": 1.0,
+  "pauses": [
+   0.44,
+   0.98,
+   0.3
+  ],
+  "heard": "And at the bottom, The last statues they ever made hiding the light In their hands"
+ },
+ "8b": {
+  "seconds": 3.89,
+  "match": 1.0,
+  "pauses": [
+   1.0
+  ],
+  "heard": "They hadn't lost the light They had put it out."
+ }
+}

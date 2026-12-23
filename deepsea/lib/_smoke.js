@@ -1,0 +1,28 @@
+import { rng, Geo, toObject, material, scatter, library, pad, TAU, fbm } from './core.js';
+import { water, setup, camera, light, haze, snow, beam, shafts, grade } from './sea.js';
+await ba.session.reset({ width: 960, height: 540, fps: 30 });
+setup({ width: 960, height: 540, samples: 32 });
+water({ low: [0.001, 0.004, 0.012], mid: [0.004, 0.03, 0.05], top: [0.02, 0.12, 0.17], density: 0.03 });
+const rock = material('Rock', (N) => {
+  const n = N.noise(N.coord('Object'), 2, 6, 0.6).fac;
+  N.out(N.fog(N.bsdf({ 'Base Color': N.ramp(n, [[0.3, [0.02, 0.03, 0.04]], [0.7, [0.12, 0.14, 0.13]]]), Roughness: 0.8, Normal: N.bump(n, 0.6, 0.2) })));
+});
+const glow = material('Glow', (N) => N.out(N.fog(N.emit([1, 0.5, 0.15], 6))));
+const g = new Geo();
+g.surf(120, 120, (u, v) => { const x = (u - 0.5) * 60, y = v * 80; return [x, y, fbm(x * 0.1, y * 0.1, 0, 5) * 5, u, v]; });
+await toObject(g, 'Floor', { mats: [rock] });
+const lib = library('Lamps');
+const s = new Geo(); s.sphere(0, 0, 0, 0.2); await toObject(s, 'Lamp ' + pad(0), { mats: [glow], coll: lib });
+const s2 = new Geo(); s2.box(0, 0, 0.5, 0.2, 0.2, 1); await toObject(s2, 'Lamp ' + pad(1), { mats: [glow], coll: lib, smooth: false });
+const R = rng(2), it = [];
+for (let i = 0; i < 200; i++) it.push({ p: [R.range(-20, 20), R.range(4, 60), R.range(1, 5)], i: R.int(0, 1), s: R.range(0.5, 1.5), t: R() });
+scatter('Lamps on points', it, lib);
+light('SPOT', 'Key', [-6, 10, 9], { to: [2, 18, 0], energy: 8000, color: [1, 0.85, 0.6], angle: 40 });
+await haze([0, 40, 8], [80, 90, 30], 0.01);
+await snow('Snow', { center: [0, 12, 3], size: [24, 26, 12], count: 3000, r: [0.01, 0.05] });
+await beam('Test', [6, 14, 6], [-0.6, 0.2, -0.5], { len: 9, r1: 2 });
+await shafts('Sky', { center: [0, 40, 30], spread: [60, 40], len: 34, strength: 0.25 });
+camera({ from: [0, -4, 4], to: [0, 20, 2], lens: 30, focus: 18, fstop: 1.4 });
+grade();
+const f = await ba.render.frame({ path: params.out });
+return { ms: f.render_ms, stats: f.stats, warnings: f.warnings };

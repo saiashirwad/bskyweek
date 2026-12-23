@@ -1,0 +1,26 @@
+function plinth(){
+ loft('low stone',288,69,(u,t)=>{
+  const [r,z]=path(t,[[0,2.31,.01],[.09,2.45,.043],[.19,2.48,.09],[.43,2.47,.235],[.5,2.417,.275],[.62,2.23,.307],[.7,2.203,.34],[.93,2.203,.568],[1,2.137,.625]]);
+  return [r*B(u),.86*r*C(u)-.114,z,0,.4*S(.09,.35,z)];
+ });
+}
+function body(){
+ garment();collar();
+ for(const part of parts){
+  const head=['face','diadem','diadem stud','mandorla','crest vane','brow pearl'].includes(part.label);
+  for(let i=part.v;i<part.v+part.n;i++){
+   let [x,y,z]=pos.slice(i*3,i*3+3);
+   const hip=S(1,4,z),arch=S(3.7,7.42,z);
+   const theta=.81*arch;
+   let Y=y*C(theta)-.29*hip+1.62*(max(0,(z-3.7)/3.72)**2);
+   let Z=z-y*B(theta)-.51*arch**2;
+   const bow=head?1:S(6.54,7.92,z);
+   const tilt=1.17;
+   const neck=2.231+(z-8.52)*B(tilt)+y*C(tilt);
+   const crown=7.13+(z-8.52)*C(tilt)-y*B(tilt);
+   Y=L(Y,neck,bow); Z=L(Z,crown,bow);
+   pos[3*i+1]=Y;pos[3*i+2]=Z;
+  }
+ }
+ sleeves(1);sleeves(-1);plinth();
+}

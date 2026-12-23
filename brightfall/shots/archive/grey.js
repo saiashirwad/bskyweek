@@ -1,0 +1,14 @@
+import {Geo,toObject, material,library,scatter} from 'core.js';
+import {curl} from 'field.js';
+const root=params.root+'/shots/archive/';
+await ba.session.reset({width:640,height:360,fps:24});
+const sc=C.scene;sc.render.engine='CYCLES';sc.cycles.device='GPU';sc.cycles.samples=5;sc.cycles.use_denoising=true;
+const cam=D.objects.new('Descent',D.cameras.new('Scope'));sc.collection.objects.link(cam);sc.camera=cam;cam.location=[1.95,-11,3.22];cam.rotation_euler=[1.624,0,0];cam.data.lens=29;cam.data.clip_end=2000;
+sc.world=D.worlds.new('Water');sc.world.color=[.075,.075,.075];
+const mirror=material('silver',N=>N.out(N.bsdf({'Metallic':.82,'Base Color':[.84,.84,.84],'Roughness':.028,'Emission Color':[.65,.65,.65],'Emission Strength':.45})));
+const floor=new Geo;floor.box(0,0,-1,1800,1800,2);await toObject(floor,'Mirror',{mats:[mirror],smooth:false});
+const clay=material('Clay',N=>{let z=N.sep(N.geom('Normal'))[2],y=N.sep(N.geom())[1];N.out(N.emit(N.mixc(N.map(y,0,215,0,1),N.map(z,-1,.18,.58,.016),[.075,.075,.075])))});
+const g=new Geo;g.sphere(0,0,0,1,28,18);const lib=library('Glass');await toObject(g,'Unit',{mats:[clay],coll:lib});
+const q=new Geo;q.sphere(0,0,5.35,.3,56,32,{sz:1.13});q.tube(Array.from({length:37},(_,i)=>[.073*Math.sin(i*.23)+.14*Math.sin(i*.1),i*.013,5.57+i*.042]),u=>.015*(1-u)**2,8);await toObject(q,'Return',{mats:[material('Bright',N=>N.out(N.emit([15,15,15])))]});
+const f=curl();scatter('Open strands',f,lib);
+await ba.session.save({path:root+'curl.blend'});await ba.render.frame({path:root+'curl_'+params.n+'.png'});return f.length;

@@ -1,0 +1,54 @@
+{
+ "1": {
+  "seconds": 2.35,
+  "match": 0.1,
+  "pauses": [],
+  "heard": "My name is Edmund Hale."
+ },
+ "4a": {
+  "seconds": 3.09,
+  "match": 0.21,
+  "pauses": [],
+  "heard": "I was the geologist on the second survey"
+ },
+ "4b": {
+  "seconds": 1.81,
+  "match": 0.07,
+  "pauses": [],
+  "heard": "I shall try not to embroider it."
+ },
+ "8a": {
+  "seconds": 6.27,
+  "match": 1.0,
+  "pauses": [
+   0.56,
+   0.88
+  ],
+  "heard": "And at the bottom, The last statues they ever made covering their lamps"
+ },
+ "8b": {
+  "seconds": 7.49,
+  "match": 1.0,
+  "pauses": [
+   1.24,
+   0.38
+  ],
+  "heard": "They had put out the lights themselves. Because something down here wakes up when it sees light"
+ },
+ "9a": {
+  "seconds": 9.27,
+  "match": 1.0,
+  "pauses": [
+   1.56,
+   0.8,
+   1.18
+  ],
+  "heard": "It was never the ground that shook It was another animal Much, much bigger. turning in its sleep"
+ },
+ "9b": {
+  "seconds": 3.62,
+  "match": 1.0,
+  "pauses": [],
+  "heard": "And we had just turned every light back on."
+ }
+}

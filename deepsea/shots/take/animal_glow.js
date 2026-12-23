@@ -1,0 +1,12 @@
+import {channel} from './rig.js';
+const {dir}=params,sc=C.scene,obj=n=>D.objects.get(n);
+const h=obj('Haze | Shaft');
+channel(h,'location',[[301,-63],[468,-63],[522,-35],[578,-29],[642,-38],[740,-51],[785,-63]],2);
+channel(sc,'["throat"]',[[301,.01],[469,.01],[500,.71],[541,2.74],[593,3.31],[640,6.37],[698,5.5],[735,3],[765,1.42],[790,.01]]);
+const l=obj('Well | light in the throat');
+channel(l.data,'energy',[[301,170],[468,170],[502,1350],[541,4220],[601,5740],[640,8210],[695,7650],[733,2870],[765,732],[785,170]]);
+sc.frame_set(601);C.view_layer.update();
+const validation=await ba.scene.validate({});
+sc.frame_set(469);C.view_layer.update();
+await ba.session.save({path:dir+'/animal_release.blend'});
+return {validation,matrix:obj('Kingdom').matrix_world.toArray()};

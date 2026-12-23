@@ -1,0 +1,16 @@
+import {metropolis} from 'breath.js';
+import {camera,seaLights,cue,track,snow} from './world.js';
+import {lights,craft} from './lantern.js';
+import {V} from 'core.js';
+const {dir,from=[-31,106,-10],to=[0,23,-4.8],lens=34,brightness=1,scale=.43}=params;
+await ba.session.open({path:dir+'/sleeping.blend'});
+metropolis(dir);
+camera(from,to,lens,360);seaLights(360,true);
+const center=V.add(from,V.mul(V.sub(to,from),.865));
+const sub=await craft({at:center,direction:1.91,pitch:-.174,scale,throwLen:19,radius:4,shine:.28,watts:272,fade:true});
+track(sub,'location',[[1,V.add(center,[1.13,.04,.15])],[72,V.add(center,[.42,.04,.032])],[121,center],[156,V.add(center,[-.1,0,-.02])],[242,V.add(center,[-.18,.02,.054])],[360,V.add(center,[-.23,.04,.097])]]);
+await snow(360,[-14,67,-8],[66,58,30]);const stats=await lights({center,brightness});
+cue('tides',[[1,0],[360,15]]);
+cue('silence',[[1,-6],[145,0],[277,5.5],[360,8.96]]);
+C.scene.frame_set(121);C.view_layer.update();
+return {stats,center,cam:C.scene.camera.rotation_euler.toArray()};

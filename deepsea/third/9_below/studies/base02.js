@@ -1,0 +1,32 @@
+import {place} from 'sea_frame.js';
+import {carrier,water} from 'abyss.js';
+import {below} from 'fault.js';
+import {grade} from 'sea.js';
+import {keys} from 'motion.js';
+import {proof} from 'proof.js';
+await ba.session.open({path:params.dir+'/city.blend'});
+const sc=C.scene;
+sc.frame_end=288;sc.frame_set(217);C.view_layer.update();
+for(const n of ['The long back','Water over the far slope'])D.objects.remove(D.objects.get(n),{do_unlink:true});
+D.objects.remove(sc.camera,{do_unlink:true});
+const cam=place([9620,-2420,2660],[0,260,-980],params.lens??36,288,[0,0,0],32000);
+cam.data.clip_start=9;
+sc.animation_data_clear();sc.view_settings.exposure=.18;sc.tide_of_light=1.1;
+sc.seconds=.5;keys(sc,'["seconds"]',[[1,0],[288,287/24]],{ease:'LINEAR'});
+const lens=sc.compositing_node_group;
+grade({bloom:params.bloom??.63,bloomSize:.67,threshold:.34,vignette:.45,disperse:0,sat:1.02});
+D.node_groups.remove(lens,{do_unlink:true});
+const ship=D.objects.get('Survey vessel');ship.animation_data_clear();ship.location=[-55,232,213];ship.scale=[15,15,15];
+const pane=D.objects.get('Homes | a light in every hand'),me=pane.data,co=new Float32Array(me.vertices.length*3);
+me.vertices.foreach_get('co',co);
+for(let i=0;i<co.length;i+=12)for(let k=0;k<3;k++){
+ const m=(co[i+k]+co[i+k+6])*.5;
+ for(let j=i+k;j<i+12;j+=3)co[j]=m+(co[j]-m)*(params.gain??1.72);
+}
+me.vertices.foreach_set('co',co);me.update();
+await carrier(params);
+const rig=D.objects.new('Sounding',null);sc.collection.objects.link(rig);
+for(const o of Array.from(sc.objects))if(o.name!=='Sounding'&&o.type==='MESH'&&!o.parent)o.parent=rig;
+rig.location=[0,-160,337];rig.rotation_euler=[-.022,.258,0];rig.scale=[1,1,1];
+await water(params);await below(params);
+return await proof(params,217);

@@ -1,0 +1,26 @@
+import {camera,ob,sky,seaLights,snow,cue,row,track} from 'world.js';
+import {rise,avalanche} from 'strata.js';
+import {craft} from 'lantern.js';
+import {dsl,V,smooth} from 'core.js';
+const {dir,from=[-4,80,14],to=[0,0,11.95],lens=29,skyPower=.55,shine=.091,watts=8900}=params;
+await ba.session.open({path:dir+'/sleeping.blend'});
+for(const o of Array.from(C.scene.objects))if(!['Cam','Carrier','vessel','Ridge'].includes(o.name))D.objects.remove(o,{do_unlink:true});
+camera(from,to,lens,264);seaLights(264);
+ob('Silver cap').data.energy=.58;ob('Rake').data.energy=.17;ob('Back').data.energy=1.36;
+const w=C.scene.world.node_tree,N=dsl(w);
+const bg=Array.from(w.nodes).find(n=>n.type==='BACKGROUND'),s=bg.inputs[1].links[0].from_socket;
+N.put(bg,1,N.times(s,skyPower));
+const body=rise();
+await avalanche(body);
+const cam=C.scene.camera;
+const sub=await craft({at:[26,37,29],direction:2.37,pitch:-.74,scale:.32,throwLen:104,radius:5.67,shine,watts});
+const at=Array.from({length:264},(_,i)=>i/24);
+const halt=t=>t<6.42?t:t>6.76?6.59:6.42+(t-6.42)*(1-(t-6.42)/.68);
+track(sub,'location',at.map((t,i)=>{
+ const u=halt(t)/6.59;
+ return [i+1,[21.5-11.4*u+.58*Math.sin(3.14*u),36-5.7*u,29-13.67*u-.21*smooth(6.64,7.41,t)+.116*smooth(7.41,8.5,t)]];
+}));
+track(sub,'rotation_euler',at.map((t,i)=>[i+1,[-.91+.52*smooth(1.3,6.66,t)+.085*smooth(6.6,8.1,t),0,2.58-.22*smooth(.25,5.7,t)+.37*smooth(5.7,7.65,t)]]));
+await snow(264,[-1,52,12],[65,42,31],1480);
+C.scene.frame_set(193);C.view_layer.update();
+return {vessel:sub.location.toArray(),cam:cam.name,count:C.scene.objects.length};

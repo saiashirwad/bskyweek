@@ -1,0 +1,11 @@
+const file=params.root+'/second/final/4.blend';
+await ba.session.open({path:file});
+D.objects.get('Beyond').hide_render=true;
+C.view_layer.update();
+const sc=C.scene,r=sc.render;
+const settings=[r.resolution_x,r.resolution_y,r.resolution_percentage,sc.eevee.taa_render_samples,sc.frame_end];
+if(settings.join(',')!=='1920,804,100,16,456')throw Error('Unexpected settings: '+settings);
+await ba.session.save({path:file});
+await ba.session.open({path:file});
+C.scene.frame_set(456);C.view_layer.update();
+return {settings,hidden:D.objects.get('Beyond').hide_render};

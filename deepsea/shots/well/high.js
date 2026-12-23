@@ -1,0 +1,13 @@
+import {dsl} from 'core.js';
+import {keys} from 'motion.js';
+const sc=C.scene,nt=D.node_groups.get('DeepFog'),n=nt.nodes,N=dsl(nt);
+sc['surface']=.5;
+keys(sc,'["surface"]',[[1,1],[12,.95],[26,.61],[41,.12],[50,0],[240,0]]);
+const teal=n.get('Vector Math.002').outputs.get('Vector');
+const thin=N.vmath('MULTIPLY',teal,[1.65,.355,.306]);thin.node.name='High water';
+const mix=N.mixc(N.attr('surface','VIEW_LAYER').fac,teal,thin);
+const join=n.get('Vector Math.003');
+nt.links.remove(join.inputs[0].links[0]);nt.links.new(mix,join.inputs[0]);
+sc.frame_set(1);
+await ba.session.save({path:params.dir+'/scene.blend'});
+return sc['surface'];

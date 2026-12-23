@@ -1,0 +1,2 @@
+const mats=['Hero stone','Warden stone','Well stone','Pier stone','Worn flags','Pave'];
+return {m:mats.map(s=>[s,Array.from(D.materials.get(s)?.node_tree.nodes??[]).filter(n=>n.bl_idname==='ShaderNodeMix').map(n=>[n.name,...['A','B'].map(k=>{const i=n.inputs.get(k);return i.is_linked?null:i.default_value.toArray().map(x=>+x.toFixed(3))})])]),wardens:Array.from(D.objects).filter(o=>o.name.startsWith('Warden ')).map(o=>[o.name,...o.location.toArray().map(Math.round)])};

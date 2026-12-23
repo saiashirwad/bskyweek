@@ -1,0 +1,21 @@
+import {V,Geo,material,toObject} from './core.js';
+import {light} from './sea.js';
+import {keys,warm,cold} from './tide.js';
+const sc=C.scene,{dir,id}=params,body=D.objects.get('leviathan'),rig=D.objects.get('Cetus');
+if(params.open)await ba.session.open({path:dir+'/scene.blend'});
+body.data.materials[5]=material('Crust | chipped limestone',N=>{
+ const p=N.coord(),n=N.noise(p,6.45,5,.71).fac;
+ const [x,y,z]=N.sep(p);
+ const base=N.mixc(N.map(n,.27,.76),[.047,.034,.033],[.218,.201,.161]);
+ const color=N.mixc(N.times(.52,N.map(N.abs(x),37,16)),base,[.039,.048,.047]);
+ N.out(N.fog(N.bsdf({'Base Color':color,Roughness:.78,Normal:N.bump(n,.48,.19)})));
+});
+const spill=light('POINT','Return from the cheek',[-24,54,1.24],{color:warm,energy:670,size:1.82,range:8.9,shadow:false});spill.parent=rig;
+keys(spill.data,'energy',[[1,.001],[115,.001],[125,470],[133,960],[138,680],[145,232],[149,.001]]);
+keys(spill,'location',[[115,[-16,61,2.2]],[133,[-24,54,1.24]],[145,[-31,47,1.26]],[155,[-38,40,2]]]);
+const sun=D.objects.get('Window');keys(sun.data,'energy',[[1,.37],[63,2.13],[100,4.65],[178,4.65],[211,1.18]]);
+const a=D.objects.get('Underside | return');keys(a.data,'energy',[[1,.001],[171,.001],[199,2080],[218,3100],[240,600]]);
+sc.frame_set(133);
+sc.eevee.taa_render_samples=18;sc.render.resolution_x=1280;sc.render.resolution_y=720;
+await ba.session.save({path:dir+'/scene.blend'});
+return {ok:await ba.scene.validate({})};

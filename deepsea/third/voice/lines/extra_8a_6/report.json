@@ -1,0 +1,56 @@
+{
+ "1": {
+  "seconds": 5.17,
+  "match": 0.13,
+  "pauses": [
+   0.5
+  ],
+  "heard": "My name is Edmund Hale. I was the geologist on the second survey."
+ },
+ "2": {
+  "seconds": 4.53,
+  "match": 0.3,
+  "pauses": [
+   1.44
+  ],
+  "heard": "What we found I shall try not to embroider it."
+ },
+ "10": {
+  "seconds": 4.77,
+  "match": 1.0,
+  "pauses": [
+   0.74,
+   0.94
+  ],
+  "heard": "There were no stairs they had never needed them They swam home."
+ },
+ "7": {
+  "seconds": 11.03,
+  "match": 1.0,
+  "pauses": [
+   1.36,
+   0.74,
+   0.98,
+   1.08,
+   1.32
+  ],
+  "heard": "We followed the light down No damage No bodies. Only Windows Every one of them sealed. from the inside."
+ },
+ "8a": {
+  "seconds": 7.05,
+  "match": 1.0,
+  "pauses": [
+   0.6,
+   1.44
+  ],
+  "heard": "And at the bottom the last statues they ever made Hiding the light in their hands."
+ },
+ "8b": {
+  "seconds": 4.05,
+  "match": 1.0,
+  "pauses": [
+   1.56
+  ],
+  "heard": "They hadn't lost the light they had put it out"
+ }
+}

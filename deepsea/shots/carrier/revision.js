@@ -1,0 +1,18 @@
+import {streets} from './boroughs.js';
+import {animal} from './anatomy.js';
+import {paint} from './texture.js';
+import {setup} from './sea.js';
+const {root,dir,id}=params;
+await ba.session.reset({width:960,height:540,fps:24});
+setup({width:960,height:540,fps:24,gi:false,samples:8});
+const ob=await animal(paint());C.scene.frame_set(133);C.scene.frame_end=240;
+await ba.session.save({path:root+'/assets/leviathan.blend'});
+await ba.session.open({path:dir+'/town.blend'});
+const old=D.objects.get('leviathan'),mats=Array.from(old.data.materials);
+D.objects.remove(old,{do_unlink:true});
+const o=D.libraries.load(root+'/assets/leviathan.blend',{objects:['leviathan']}).objects[0];C.scene.collection.objects.link(o);
+o.parent=D.objects.get('Cetus');for(const i of [0,2,3,4,5])o.data.materials[i]=mats[i];
+const n=await streets();
+await ba.session.save({path:dir+'/boroughs.blend'});
+const f=await ba.render.frame({path:dir+'/clay_'+id+'.png'});
+return {n,ms:f.render_ms};
